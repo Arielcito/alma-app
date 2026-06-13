@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing: border-box; }
+  body{ margin:0; }
+  @keyframes almaFloat { 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(0,-14px); } }
+  @keyframes almaPulse { 0%,100%{ transform: scale(1); opacity:.55; } 50%{ transform: scale(1.06); opacity:.8; } }
+</style>
+</helmet>
+
+<div style="background:#F6F1E9; font-family:'Hanken Grotesk', system-ui, sans-serif; color:#222A2C; width:100%; overflow:hidden;">
+
+  <!-- ============ HERO ============ -->
+  <section style="position:relative; background:linear-gradient(160deg,#0E6B6E 0%,#0A4F57 60%,#08434C 100%); padding:118px 72px 104px; overflow:hidden;">
+    <div style="position:absolute; top:-180px; right:-120px; width:560px; height:560px; border-radius:50%; background:radial-gradient(circle, rgba(64,224,201,.45) 0%, rgba(64,224,201,0) 68%); animation:almaPulse 9s ease-in-out infinite;"></div>
+    <div style="position:absolute; bottom:-220px; left:-140px; width:560px; height:560px; border-radius:50%; background:radial-gradient(circle, rgba(255,143,122,.30) 0%, rgba(255,143,122,0) 66%);"></div>
+
+    <div style="position:relative; max-width:1080px; margin:0 auto;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:64px;">
+        <span style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.22em; text-transform:uppercase; color:rgba(214,247,240,.85);">Identidad de marca</span>
+        <span style="width:5px; height:5px; border-radius:50%; background:#FF8F7A;"></span>
+        <span style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.22em; text-transform:uppercase; color:rgba(214,247,240,.55);">2026 · Cuidado senior</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:34px; flex-wrap:wrap;">
+        <div style="width:128px; height:128px; flex:none; animation:almaFloat 7s ease-in-out infinite;">
+          <svg viewBox="0 0 100 100" fill="none" style="width:100%; height:100%;">
+            <path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="#EAFBF6" stroke-width="5.5" stroke-linecap="round" opacity="0.45"/>
+            <path d="M22 65 A28 28 0 0 1 78 65" stroke="#9FF0E2" stroke-width="5.5" stroke-linecap="round" opacity="0.75"/>
+            <path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="#40E0C9" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="66" r="7.5" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:128px; line-height:.92; letter-spacing:-0.045em; color:#FFFFFF;">alma</div>
+        </div>
+      </div>
+
+      <p style="max-width:560px; margin:46px 0 0; font-size:23px; line-height:1.5; font-weight:400; color:rgba(232,250,246,.92);">El cuidado que acompaña. Una presencia tranquila para las personas mayores y las familias que las cuidan.</p>
+
+      <div style="display:flex; gap:38px; margin-top:54px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </span>
+          <span style="font-size:15px; font-weight:600; color:rgba(232,250,246,.92); letter-spacing:.01em;">Presencia</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 3.2C20 17.5 12 22 12 22z" opacity=".0"/><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+          </span>
+          <span style="font-size:15px; font-weight:600; color:rgba(232,250,246,.92); letter-spacing:.01em;">Calma</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span style="font-size:15px; font-weight:600; color:rgba(232,250,246,.92); letter-spacing:.01em;">Confianza</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPTO ============ -->
+  <section style="padding:96px 72px; max-width:1224px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:72px; align-items:start;">
+      <div>
+        <div style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.18em; text-transform:uppercase; color:#12A594; margin-bottom:20px;">El concepto</div>
+        <h2 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:44px; line-height:1.08; letter-spacing:-0.025em; margin:0; color:#1A2426;">Alma es estar presente, aunque estés lejos.</h2>
+      </div>
+      <div>
+        <p style="font-size:19px; line-height:1.6; margin:0 0 22px; color:#3E4A4C;">ALMA nace para cuidar a las personas mayores y dar tranquilidad a quienes las acompañan. No es una alarma fría: es una presencia cálida que reúne lo esencial —datos médicos, contactos, ubicación y ayuda— en un solo gesto simple.</p>
+        <p style="font-size:19px; line-height:1.6; margin:0; color:#3E4A4C;">El nombre evoca lo humano: el alma como aquello que merece cuidado. El símbolo es un <strong style="font-weight:700; color:#12A594;">aura</strong> que rodea a la persona —protección que irradia desde el centro hacia afuera.</p>
+        <div style="display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;">
+          <span style="padding:9px 18px; border-radius:999px; background:#E2F6F1; color:#0C5E63; font-size:14px; font-weight:600;">Humana</span>
+          <span style="padding:9px 18px; border-radius:999px; background:#E2F6F1; color:#0C5E63; font-size:14px; font-weight:600;">Serena</span>
+          <span style="padding:9px 18px; border-radius:999px; background:#FBE6E0; color:#B23B28; font-size:14px; font-weight:600;">Cercana</span>
+          <span style="padding:9px 18px; border-radius:999px; background:#E2F6F1; color:#0C5E63; font-size:14px; font-weight:600;">Confiable</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPLORACIÓN DE SÍMBOLO ============ -->
+  <section style="padding:24px 72px 96px; max-width:1224px; margin:0 auto;">
+    <div style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.18em; text-transform:uppercase; color:#12A594; margin-bottom:18px;">El símbolo · exploración</div>
+    <h2 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:38px; line-height:1.1; letter-spacing:-0.025em; margin:0 0 44px; color:#1A2426; max-width:680px;">Tres formas de dibujar la misma idea: cuidado que envuelve.</h2>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px;">
+      <!-- Dirección 1 — Aura (elegida) -->
+      <div style="background:#fff; border:1.5px solid #12A594; border-radius:24px; padding:40px 34px 34px; box-shadow:0 24px 50px -30px rgba(12,94,99,.45); position:relative;">
+        <span style="position:absolute; top:20px; right:20px; padding:6px 13px; border-radius:999px; background:#12A594; color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.04em;">DIRECCIÓN ELEGIDA</span>
+        <div style="height:130px; display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+          <svg viewBox="0 0 100 100" fill="none" style="width:108px; height:108px;">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BD9C4"/><stop offset="1" stop-color="#0C5E63"/></linearGradient></defs>
+            <path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="#BDEDE4" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M22 65 A28 28 0 0 1 78 65" stroke="#5FD7C4" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="url(#g1)" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="66" r="7.5" fill="#0C5E63"/>
+          </svg>
+        </div>
+        <h3 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:22px; margin:0 0 8px; color:#1A2426;">Aura</h3>
+        <p style="font-size:15px; line-height:1.55; margin:0; color:#5B6567;">Ondas que irradian desde la persona. Protección, presencia y también señal: pedir y recibir ayuda.</p>
+      </div>
+
+      <!-- Dirección 2 — Vínculo -->
+      <div style="background:#fff; border:1px solid #ECE5DA; border-radius:24px; padding:40px 34px 34px; box-shadow:0 18px 40px -28px rgba(12,94,99,.3);">
+        <div style="height:130px; display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+          <svg viewBox="0 0 100 100" fill="none" style="width:108px; height:108px;">
+            <circle cx="38" cy="50" r="22" stroke="#12A594" stroke-width="6"/>
+            <circle cx="62" cy="50" r="22" stroke="#FF8F7A" stroke-width="6"/>
+          </svg>
+        </div>
+        <h3 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:22px; margin:0 0 8px; color:#1A2426;">Vínculo</h3>
+        <p style="font-size:15px; line-height:1.55; margin:0; color:#5B6567;">Dos presencias que se encuentran: el adherido y su familia, siempre conectados.</p>
+      </div>
+
+      <!-- Dirección 3 — Refugio -->
+      <div style="background:#fff; border:1px solid #ECE5DA; border-radius:24px; padding:40px 34px 34px; box-shadow:0 18px 40px -28px rgba(12,94,99,.3);">
+        <div style="height:130px; display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+          <svg viewBox="0 0 100 100" fill="none" style="width:108px; height:108px;">
+            <path d="M18 58 A32 32 0 0 0 82 58" stroke="#12A594" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M30 56 A20 20 0 0 0 70 56" stroke="#9DDBCF" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="50" cy="40" r="8.5" fill="#FF8F7A"/>
+          </svg>
+        </div>
+        <h3 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:22px; margin:0 0 8px; color:#1A2426;">Refugio</h3>
+        <p style="font-size:15px; line-height:1.55; margin:0; color:#5B6567;">Una mano abierta que sostiene. Cobijo, cuidado y la seguridad de no estar solo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGOTIPO ============ -->
+  <section style="background:#fff; padding:88px 72px;">
+    <div style="max-width:1224px; margin:0 auto;">
+      <div style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.18em; text-transform:uppercase; color:#12A594; margin-bottom:18px;">El logotipo</div>
+      <h2 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:38px; line-height:1.1; letter-spacing:-0.025em; margin:0 0 48px; color:#1A2426;">Aura + “alma”, en minúscula y cercano.</h2>
+
+      <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:28px;">
+        <!-- Lockup horizontal -->
+        <div style="background:#F6F1E9; border-radius:24px; padding:64px; display:flex; align-items:center; justify-content:center; gap:26px;">
+          <svg viewBox="0 0 100 100" fill="none" style="width:84px; height:84px; flex:none;">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BD9C4"/><stop offset="1" stop-color="#0C5E63"/></linearGradient></defs>
+            <path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="#BDEDE4" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M22 65 A28 28 0 0 1 78 65" stroke="#5FD7C4" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="url(#g2)" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="66" r="7.5" fill="#0C5E63"/>
+          </svg>
+          <span style="font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:76px; line-height:1; letter-spacing:-0.045em; color:#0C5E63;">alma</span>
+        </div>
+        <!-- Lockup vertical -->
+        <div style="background:#F6F1E9; border-radius:24px; padding:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;">
+          <svg viewBox="0 0 100 100" fill="none" style="width:66px; height:66px;">
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BD9C4"/><stop offset="1" stop-color="#0C5E63"/></linearGradient></defs>
+            <path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="#BDEDE4" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M22 65 A28 28 0 0 1 78 65" stroke="#5FD7C4" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="url(#g3)" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="66" r="7.5" fill="#0C5E63"/>
+          </svg>
+          <span style="font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:46px; line-height:1; letter-spacing:-0.045em; color:#0C5E63;">alma</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:28px;">
+        <!-- Isotipo / app icon teal -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+          <div style="width:148px; height:148px; border-radius:34px; background:linear-gradient(155deg,#13888A 0%,#0A4F57 100%); display:flex; align-items:center; justify-content:center; box-shadow:0 22px 44px -22px rgba(10,79,87,.6);">
+            <svg viewBox="0 0 100 100" fill="none" style="width:88px; height:88px;">
+              <path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="rgba(234,251,246,.5)" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M22 65 A28 28 0 0 1 78 65" stroke="#9FF0E2" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="#40E0C9" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="50" cy="66" r="7.5" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <span style="font-size:13px; font-weight:600; color:#5B6567;">App icon · principal</span>
+        </div>
+        <!-- Isotipo blanco -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+          <div style="width:148px; height:148px; border-radius:34px; background:#fff; border:1px solid #ECE5DA; display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 100 100" fill="none" style="width:88px; height:88px;">
+              <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BD9C4"/><stop offset="1" stop-color="#0C5E63"/></linearGradient></defs>
+              <path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="#BDEDE4" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M22 65 A28 28 0 0 1 78 65" stroke="#5FD7C4" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="url(#g4)" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="50" cy="66" r="7.5" fill="#0C5E63"/>
+            </svg>
+          </div>
+          <span style="font-size:13px; font-weight:600; color:#5B6567;">Sobre claro</span>
+        </div>
+        <!-- Área de protección -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+          <div style="width:148px; height:148px; border-radius:34px; background:#F6F1E9; border:1px dashed #C9B8A2; display:flex; align-items:center; justify-content:center; position:relative;">
+            <div style="position:absolute; inset:24px; border:1px dashed #C9B8A2; border-radius:18px;"></div>
+            <svg viewBox="0 0 100 100" fill="none" style="width:66px; height:66px;">
+              <path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="#9DDBCF" stroke-width="6" stroke-linecap="round"/>
+              <path d="M22 65 A28 28 0 0 1 78 65" stroke="#3BBBA8" stroke-width="6" stroke-linecap="round"/>
+              <path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="#0C5E63" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="50" cy="66" r="7.5" fill="#0C5E63"/>
+            </svg>
+          </div>
+          <span style="font-size:13px; font-weight:600; color:#5B6567;">Área de protección</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLOR ============ -->
+  <section style="padding:88px 72px; max-width:1224px; margin:0 auto;">
+    <div style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.18em; text-transform:uppercase; color:#12A594; margin-bottom:18px;">La paleta</div>
+    <h2 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:38px; line-height:1.1; letter-spacing:-0.025em; margin:0 0 12px; color:#1A2426;">Aqua que calma, coral que cuida.</h2>
+    <p style="font-size:18px; line-height:1.55; margin:0 0 44px; color:#5B6567; max-width:640px;">El turquesa serena y transmite salud; el coral aporta calidez humana y marca la urgencia. Proporción aproximada: 55% neutros cálidos, 30% aqua, 10% tinta, 5% coral.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+      <!-- Aqua -->
+      <div style="border-radius:22px; overflow:hidden; box-shadow:0 16px 36px -26px rgba(12,94,99,.4);">
+        <div style="height:128px; background:#12A594;"></div>
+        <div style="background:#fff; padding:20px 22px; border:1px solid #ECE5DA; border-top:none; border-radius:0 0 22px 22px;">
+          <div style="font-weight:700; font-size:17px; color:#1A2426;">Aqua · primario</div>
+          <div style="font-size:13px; color:#8A9395; margin-top:3px; font-family:ui-monospace,monospace;">#12A594</div>
+          <div style="font-size:13.5px; color:#5B6567; margin-top:10px;">Acciones, enlaces, marca.</div>
+        </div>
+      </div>
+      <!-- Teal deep -->
+      <div style="border-radius:22px; overflow:hidden; box-shadow:0 16px 36px -26px rgba(12,94,99,.4);">
+        <div style="height:128px; background:#0A4F57;"></div>
+        <div style="background:#fff; padding:20px 22px; border:1px solid #ECE5DA; border-top:none; border-radius:0 0 22px 22px;">
+          <div style="font-weight:700; font-size:17px; color:#1A2426;">Teal profundo</div>
+          <div style="font-size:13px; color:#8A9395; margin-top:3px; font-family:ui-monospace,monospace;">#0A4F57</div>
+          <div style="font-size:13.5px; color:#5B6567; margin-top:10px;">Fondos hero, gravedad.</div>
+        </div>
+      </div>
+      <!-- Coral -->
+      <div style="border-radius:22px; overflow:hidden; box-shadow:0 16px 36px -26px rgba(12,94,99,.4);">
+        <div style="height:128px; background:#FF6F5C;"></div>
+        <div style="background:#fff; padding:20px 22px; border:1px solid #ECE5DA; border-top:none; border-radius:0 0 22px 22px;">
+          <div style="font-weight:700; font-size:17px; color:#1A2426;">Coral · emergencia</div>
+          <div style="font-size:13px; color:#8A9395; margin-top:3px; font-family:ui-monospace,monospace;">#FF6F5C</div>
+          <div style="font-size:13.5px; color:#5B6567; margin-top:10px;">Botón SOS, alertas, calidez.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:20px;">
+      <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:18px; display:flex; align-items:center; gap:14px;">
+        <span style="width:46px; height:46px; border-radius:12px; background:#DCF4EE; flex:none;"></span>
+        <div><div style="font-weight:700; font-size:14.5px; color:#1A2426;">Menta</div><div style="font-size:12px; color:#8A9395; font-family:ui-monospace,monospace;">#DCF4EE</div></div>
+      </div>
+      <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:18px; display:flex; align-items:center; gap:14px;">
+        <span style="width:46px; height:46px; border-radius:12px; background:#F6F1E9; border:1px solid #ECE5DA; flex:none;"></span>
+        <div><div style="font-weight:700; font-size:14.5px; color:#1A2426;">Arena</div><div style="font-size:12px; color:#8A9395; font-family:ui-monospace,monospace;">#F6F1E9</div></div>
+      </div>
+      <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:18px; display:flex; align-items:center; gap:14px;">
+        <span style="width:46px; height:46px; border-radius:12px; background:#222A2C; flex:none;"></span>
+        <div><div style="font-weight:700; font-size:14.5px; color:#1A2426;">Tinta</div><div style="font-size:12px; color:#8A9395; font-family:ui-monospace,monospace;">#222A2C</div></div>
+      </div>
+      <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:18px; display:flex; align-items:center; gap:14px;">
+        <span style="width:46px; height:46px; border-radius:12px; background:#FFFFFF; border:1px solid #E0D9CC; flex:none;"></span>
+        <div><div style="font-weight:700; font-size:14.5px; color:#1A2426;">Blanco</div><div style="font-size:12px; color:#8A9395; font-family:ui-monospace,monospace;">#FFFFFF</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIPOGRAFÍA ============ -->
+  <section style="background:#fff; padding:88px 72px;">
+    <div style="max-width:1224px; margin:0 auto;">
+      <div style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.18em; text-transform:uppercase; color:#12A594; margin-bottom:18px;">La tipografía</div>
+      <h2 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:38px; line-height:1.1; letter-spacing:-0.025em; margin:0 0 48px; color:#1A2426;">Carácter cálido, lectura sin esfuerzo.</h2>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+        <div style="background:#F6F1E9; border-radius:24px; padding:44px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:24px;">
+            <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:20px; color:#12A594;">Bricolage Grotesque</span>
+            <span style="font-size:13px; color:#8A9395;">Títulos · display</span>
+          </div>
+          <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:80px; line-height:.95; letter-spacing:-0.03em; color:#1A2426;">Aa</div>
+          <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:500; font-size:22px; line-height:1.3; color:#3E4A4C; margin-top:18px;">Cuidar es estar presente.</div>
+          <div style="font-size:13.5px; color:#5B6567; margin-top:18px;">Regular · Medium · Semibold · Bold · Extrabold</div>
+        </div>
+        <div style="background:#F6F1E9; border-radius:24px; padding:44px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:24px;">
+            <span style="font-family:'Hanken Grotesk',sans-serif; font-weight:700; font-size:20px; color:#12A594;">Hanken Grotesk</span>
+            <span style="font-size:13px; color:#8A9395;">Texto · interfaz</span>
+          </div>
+          <div style="font-family:'Hanken Grotesk',sans-serif; font-weight:700; font-size:80px; line-height:.95; letter-spacing:-0.01em; color:#1A2426;">Aa</div>
+          <div style="font-family:'Hanken Grotesk',sans-serif; font-weight:400; font-size:18px; line-height:1.55; color:#3E4A4C; margin-top:18px;">Pensada para leerse fácil, incluso con la vista cansada. Cuerpos grandes y generosos.</div>
+          <div style="font-size:13.5px; color:#5B6567; margin-top:18px;">Regular · Medium · Semibold · Bold</div>
+        </div>
+      </div>
+
+      <!-- escala -->
+      <div style="margin-top:28px; border:1px solid #ECE5DA; border-radius:24px; padding:40px 44px;">
+        <div style="display:flex; align-items:center; gap:20px; padding:18px 0; border-bottom:1px solid #F0EBE2;"><span style="width:120px; font-size:13px; color:#8A9395; flex:none;">Display / 56</span><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:46px; line-height:1; letter-spacing:-0.03em; color:#1A2426; white-space:nowrap;">alma</span></div>
+        <div style="display:flex; align-items:baseline; gap:20px; padding:14px 0; border-bottom:1px solid #F0EBE2;"><span style="width:120px; font-size:13px; color:#8A9395; flex:none;">Título / 32</span><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:30px; letter-spacing:-0.02em; color:#1A2426;">Tu perfil médico, siempre contigo</span></div>
+        <div style="display:flex; align-items:baseline; gap:20px; padding:14px 0; border-bottom:1px solid #F0EBE2;"><span style="width:120px; font-size:13px; color:#8A9395; flex:none;">Cuerpo / 18</span><span style="font-family:'Hanken Grotesk',sans-serif; font-weight:400; font-size:18px; color:#3E4A4C;">Comparte tu información en una emergencia con un solo toque.</span></div>
+        <div style="display:flex; align-items:baseline; gap:20px; padding:14px 0;"><span style="width:120px; font-size:13px; color:#8A9395; flex:none;">Etiqueta / 13</span><span style="font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#12A594;">Contacto prioritario</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ICONOGRAFÍA + VOZ ============ -->
+  <section style="padding:88px 72px; max-width:1224px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+      <!-- Iconografía -->
+      <div>
+        <div style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.18em; text-transform:uppercase; color:#12A594; margin-bottom:18px;">Iconografía</div>
+        <h2 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:30px; line-height:1.12; letter-spacing:-0.02em; margin:0 0 12px; color:#1A2426;">Trazo redondeado, grande y claro.</h2>
+        <p style="font-size:16px; line-height:1.55; margin:0 0 28px; color:#5B6567;">Lucide con trazo 2px y puntas redondeadas. Áreas táctiles mínimas de 44px para manos mayores.</p>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+            <span style="font-size:12px; color:#5B6567;">Cuidado</span>
+          </div>
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span style="font-size:12px; color:#5B6567;">Ubicación</span>
+          </div>
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 21v.01M17 21h.01M21 17h.01"/></svg>
+            <span style="font-size:12px; color:#5B6567;">QR médico</span>
+          </div>
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+            <span style="font-size:12px; color:#5B6567;">Alertas</span>
+          </div>
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span style="font-size:12px; color:#5B6567;">Protección</span>
+          </div>
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FF6F5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <span style="font-size:12px; color:#5B6567;">Emergencia</span>
+          </div>
+        </div>
+      </div>
+      <!-- Voz y tono -->
+      <div>
+        <div style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.18em; text-transform:uppercase; color:#12A594; margin-bottom:18px;">Voz y tono</div>
+        <h2 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:30px; line-height:1.12; letter-spacing:-0.02em; margin:0 0 12px; color:#1A2426;">Hablamos con calma, nunca con alarma.</h2>
+        <p style="font-size:16px; line-height:1.55; margin:0 0 28px; color:#5B6567;">Tranquilizador, empático, de tú a tú. Frases cortas y claras.</p>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="background:#EAF7F2; border-radius:18px; padding:20px 22px; display:flex; gap:14px; align-items:flex-start;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#12A594" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+            <div>
+              <div style="font-size:16px; font-weight:600; color:#1A2426; line-height:1.4;">“Estamos contigo. Avisamos a tu familia ahora.”</div>
+              <div style="font-size:13px; color:#3E8C7E; margin-top:4px;">Cercano, presente, en acción.</div>
+            </div>
+          </div>
+          <div style="background:#FBEDE9; border-radius:18px; padding:20px 22px; display:flex; gap:14px; align-items:flex-start;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E0533D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px;"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <div>
+              <div style="font-size:16px; font-weight:600; color:#7A3325; line-height:1.4; text-decoration:line-through; text-decoration-color:rgba(122,51,37,.4);">“¡ALERTA! Active el protocolo de emergencia inmediatamente.”</div>
+              <div style="font-size:13px; color:#B85a45; margin-top:4px;">Frío, técnico, genera ansiedad.</div>
+            </div>
+          </div>
+          <div style="border:1px solid #ECE5DA; border-radius:18px; padding:18px 22px; margin-top:6px;">
+            <div style="font-size:13px; color:#8A9395; margin-bottom:8px; font-weight:600; letter-spacing:.04em;">PRINCIPIOS</div>
+            <div style="font-size:15px; line-height:1.7; color:#3E4A4C;">Tú, no nosotros · Verbos amables · Sin tecnicismos · Sin mayúsculas que gritan · Una idea por frase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APLICACIÓN ============ -->
+  <section style="background:linear-gradient(160deg,#0E6B6E 0%,#0A4F57 100%); padding:88px 72px; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:-120px; right:-80px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(64,224,201,.35) 0%, rgba(64,224,201,0) 70%);"></div>
+    <div style="position:relative; max-width:1224px; margin:0 auto;">
+      <div style="font:600 13px/1 'Hanken Grotesk'; letter-spacing:.18em; text-transform:uppercase; color:rgba(159,240,226,.9); margin-bottom:18px;">La marca aplicada</div>
+      <h2 style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:38px; line-height:1.1; letter-spacing:-0.025em; margin:0 0 48px; color:#fff;">Simple en el momento que más importa.</h2>
+
+      <div style="display:flex; gap:48px; align-items:center; flex-wrap:wrap;">
+        <!-- Phone mock -->
+        <div style="width:300px; height:610px; background:#fff; border-radius:46px; padding:14px; box-shadow:0 40px 80px -30px rgba(0,0,0,.5); flex:none;">
+          <div style="width:100%; height:100%; background:#F6F1E9; border-radius:34px; overflow:hidden; display:flex; flex-direction:column;">
+            <!-- status -->
+            <div style="padding:18px 24px 10px; display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <svg viewBox="0 0 100 100" fill="none" style="width:26px; height:26px;"><path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="#9DDBCF" stroke-width="6" stroke-linecap="round"/><path d="M22 65 A28 28 0 0 1 78 65" stroke="#3BBBA8" stroke-width="6" stroke-linecap="round"/><path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="#0C5E63" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="66" r="8" fill="#0C5E63"/></svg>
+                <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:20px; color:#0C5E63; letter-spacing:-0.04em;">alma</span>
+              </div>
+              <span style="font-size:13px; color:#8A9395; font-weight:600;">9:41</span>
+            </div>
+            <!-- greeting -->
+            <div style="padding:8px 24px 4px;">
+              <div style="font-size:14px; color:#5B6567;">Buenos días,</div>
+              <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:24px; color:#1A2426; letter-spacing:-0.02em;">Rosa</div>
+            </div>
+            <!-- SOS -->
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+              <div style="position:relative; width:184px; height:184px; display:flex; align-items:center; justify-content:center;">
+                <div style="position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(255,111,92,.28) 0%, rgba(255,111,92,0) 70%); animation:almaPulse 3s ease-in-out infinite;"></div>
+                <div style="width:150px; height:150px; border-radius:50%; background:linear-gradient(160deg,#FF8064,#F1543C); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 18px 36px -14px rgba(225,83,61,.7); color:#fff;">
+                  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                  <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:24px; margin-top:8px; letter-spacing:.02em;">SOS</span>
+                </div>
+              </div>
+              <div style="font-size:14px; color:#5B6567; text-align:center; max-width:200px; line-height:1.4;">Mantén pulsado para pedir ayuda</div>
+            </div>
+            <!-- bottom chips -->
+            <div style="padding:0 20px 22px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:8px;">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 21v.01M17 21h.01M21 17h.01"/></svg>
+                <span style="font-size:14px; font-weight:600; color:#1A2426;">QR médico</span>
+              </div>
+              <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:8px;">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+                <span style="font-size:14px; font-weight:600; color:#1A2426;">Mis contactos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- side notes -->
+        <div style="flex:1; min-width:280px; max-width:420px;">
+          <div style="display:flex; flex-direction:column; gap:24px;">
+            <div style="display:flex; gap:16px; align-items:flex-start;">
+              <span style="width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; flex:none;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; color:#9FF0E2;">1</span></span>
+              <div><div style="font-size:18px; font-weight:700; color:#fff; margin-bottom:4px;">Un solo gesto</div><div style="font-size:15px; line-height:1.5; color:rgba(232,250,246,.78);">El SOS coral domina la pantalla. Nada compite por la atención en el momento crítico.</div></div>
+            </div>
+            <div style="display:flex; gap:16px; align-items:flex-start;">
+              <span style="width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; flex:none;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; color:#9FF0E2;">2</span></span>
+              <div><div style="font-size:18px; font-weight:700; color:#fff; margin-bottom:4px;">Aqua que tranquiliza</div><div style="font-size:15px; line-height:1.5; color:rgba(232,250,246,.78);">Todo lo demás vive en turquesa y arena: salud, calma y cercanía.</div></div>
+            </div>
+            <div style="display:flex; gap:16px; align-items:flex-start;">
+              <span style="width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; flex:none;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; color:#9FF0E2;">3</span></span>
+              <div><div style="font-size:18px; font-weight:700; color:#fff; margin-bottom:4px;">Hecho para la vista cansada</div><div style="font-size:15px; line-height:1.5; color:rgba(232,250,246,.78);">Textos grandes, contraste alto y zonas táctiles amplias para manos mayores.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <section style="background:#1A2426; padding:54px 72px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+    <div style="display:flex; align-items:center; gap:14px;">
+      <svg viewBox="0 0 100 100" fill="none" style="width:34px; height:34px;"><path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="rgba(159,240,226,.4)" stroke-width="6" stroke-linecap="round"/><path d="M22 65 A28 28 0 0 1 78 65" stroke="#5FD7C4" stroke-width="6" stroke-linecap="round"/><path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="#40E0C9" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="66" r="8" fill="#fff"/></svg>
+      <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:30px; color:#fff; letter-spacing:-0.04em;">alma</span>
+    </div>
+    <div style="font-size:15px; color:rgba(255,255,255,.5); font-weight:500;">Brand board · v1 · Cuidar es estar presente.</div>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

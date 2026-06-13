@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALMA · El cuidado que acompaña</title>
+<meta name="description" content="ALMA — app de cuidado y emergencias para adultos mayores y sus familias. SOS, QR médico, historia clínica, ubicación y signos vitales en vivo.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; }
+  ::-webkit-scrollbar{ width:0; height:0; }
+  @keyframes almaPulse { 0%,100%{ transform:scale(1); opacity:.5; } 50%{ transform:scale(1.08); opacity:.85; } }
+  @keyframes almaFloat { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+  @keyframes almaRipple { 0%{ transform:scale(.6); opacity:.55; } 100%{ transform:scale(1.9); opacity:0; } }
+  @keyframes almaIn { from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
+  @keyframes almaSpin { to{ transform:rotate(360deg); } }
+  @keyframes almaProg { from{ width:6%; } to{ width:100%; } }
+  @keyframes almaHeart { 0%,100%{ transform:scale(1); } 18%{ transform:scale(1.22); } 32%{ transform:scale(1); } 46%{ transform:scale(1.1); } }
+  @keyframes almaScroll { from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+</style>
+</helmet>
+
+<div style="min-height:100vh; background:radial-gradient(120% 90% at 50% -10%, #EFE7DA 0%, #E7DDCD 100%); font-family:'Hanken Grotesk', system-ui, sans-serif; color:#222A2C; display:flex; flex-direction:column; align-items:center; padding:34px 20px 56px;">
+
+  <!-- ===== demo control — perspectiva (fuera del producto) ===== -->
+  <div style="width:100%; max-width:920px; display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:26px; flex-wrap:wrap;">
+    <span style="font-size:12px; font-weight:700; color:#A3937C; letter-spacing:.12em; text-transform:uppercase;">Ver como</span>
+    <div style="display:flex; background:#fff; border:1px solid #E0D9CC; border-radius:999px; padding:4px; box-shadow:0 8px 22px -14px rgba(12,94,99,.5);">
+      <button onClick="{{ roleAdherido }}" style="{{ adhBtnStyle }}">Adherido</button>
+      <button onClick="{{ roleFamiliar }}" style="{{ famBtnStyle }}">Familiar</button>
+    </div>
+    <button onClick="{{ reset }}" title="Reiniciar demo" style="width:38px; height:38px; border-radius:50%; background:#fff; border:1px solid #E0D9CC; color:#A3937C; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 22px -14px rgba(12,94,99,.5);">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+  </div>
+
+  <!-- ===== phone ===== -->
+  <x-import component="IOSDevice" from="./ios-frame.jsx" dark="{{ statusBarDark }}" hint-size="402px,874px">
+    <div style="height:100%; display:flex; flex-direction:column; position:relative; background:radial-gradient(125% 70% at 88% -8%, rgba(200,244,226,.7) 0%, rgba(200,244,226,0) 46%), radial-gradient(115% 65% at 0% 108%, rgba(255,143,122,.16) 0%, rgba(255,143,122,0) 44%), #F6F1E9; font-family:'Hanken Grotesk', system-ui, sans-serif; color:#222A2C; overflow:hidden;">
+
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; position:relative;">
+
+        <!-- ============ ONBOARDING ============ -->
+        <sc-if value="{{ scOnboarding }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column;">
+
+          <!-- step 0 — welcome -->
+          <sc-if value="{{ ob0 }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1; min-height:100%; position:relative; background:linear-gradient(165deg,#0E6B6E 0%,#0A4F57 58%,#08434C 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:80px 34px 48px; overflow:hidden;">
+            <div style="position:absolute; top:-120px; right:-90px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle, rgba(64,224,201,.4) 0%, rgba(64,224,201,0) 68%); animation:almaPulse 7s ease-in-out infinite;"></div>
+            <div style="position:absolute; bottom:-150px; left:-100px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle, rgba(255,143,122,.28) 0%, rgba(255,143,122,0) 66%);"></div>
+            <div style="position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; flex:1; justify-content:center;">
+              <div style="width:108px; height:108px; animation:almaFloat 6s ease-in-out infinite; margin-bottom:30px;">
+                <svg viewBox="0 0 100 100" fill="none" style="width:100%; height:100%;"><path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="#EAFBF6" stroke-width="5.5" stroke-linecap="round" opacity="0.45"/><path d="M22 65 A28 28 0 0 1 78 65" stroke="#9FF0E2" stroke-width="5.5" stroke-linecap="round" opacity="0.8"/><path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="#40E0C9" stroke-width="5.5" stroke-linecap="round"/><circle cx="50" cy="66" r="7.5" fill="#fff"/></svg>
+              </div>
+              <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:64px; line-height:.9; letter-spacing:-0.045em; color:#fff; margin-bottom:18px;">alma</div>
+              <p style="font-size:19px; line-height:1.5; color:rgba(232,250,246,.92); max-width:300px; margin:0;">El cuidado que acompaña. Tus datos, tus contactos y la ayuda, en un solo gesto.</p>
+            </div>
+            <div style="position:relative; width:100%; display:flex; flex-direction:column; gap:14px;">
+              <button onClick="{{ obNext }}" style="width:100%; background:#fff; color:#0A4F57; border:none; border-radius:18px; padding:18px; font-family:'Hanken Grotesk',sans-serif; font-weight:700; font-size:18px; cursor:pointer; box-shadow:0 16px 30px -16px rgba(0,0,0,.5);">Crear mi perfil</button>
+              <button onClick="{{ goHome }}" style="width:100%; background:transparent; color:rgba(232,250,246,.85); border:none; padding:6px; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:15px; cursor:pointer;">Ya tengo una cuenta</button>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- steps 1-3 — forms -->
+          <sc-if value="{{ obForm }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1; min-height:100%; display:flex; flex-direction:column; padding:60px 22px 28px;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px;">
+              <button onClick="{{ obBack }}" style="width:40px; height:40px; border-radius:12px; border:1px solid #E0D9CC; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0C5E63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <div style="flex:1;">
+                <div style="height:6px; border-radius:999px; background:#E5DCCD; overflow:hidden;"><div style="height:100%; border-radius:999px; background:#12A594; width:{{ obProgress }};"></div></div>
+              </div>
+              <span style="font-size:13px; font-weight:600; color:#8A9395; flex:none;">{{ obStepLabel }}</span>
+            </div>
+
+            <!-- step 1 personales -->
+            <sc-if value="{{ ob1 }}" hint-placeholder-val="{{ true }}">
+            <div style="animation:almaIn .35s ease;">
+              <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:30px; line-height:1.12; letter-spacing:-0.025em; margin:0 0 6px;">Tus datos<br>personales</h1>
+              <p style="font-size:16px; color:#5B6567; margin:0 0 26px; line-height:1.5;">Empecemos por lo básico. Podés cambiarlo cuando quieras.</p>
+              <div style="display:flex; flex-direction:column; gap:16px;">
+                <div><div style="font-size:13px; font-weight:600; color:#8A9395; margin-bottom:7px; text-transform:uppercase; letter-spacing:.06em;">Nombre completo</div><div style="background:#fff; border:1px solid #E0D9CC; border-radius:14px; padding:15px 16px; font-size:17px; font-weight:600; color:#222A2C;">Rosa Beatriz Méndez</div></div>
+                <div style="display:flex; gap:12px;"><div style="flex:1.2;"><div style="font-size:13px; font-weight:600; color:#8A9395; margin-bottom:7px; text-transform:uppercase; letter-spacing:.06em;">Fecha de nac.</div><div style="background:#fff; border:1px solid #E0D9CC; border-radius:14px; padding:15px 16px; font-size:17px; font-weight:600;">14/03/1948</div></div><div style="flex:1;"><div style="font-size:13px; font-weight:600; color:#8A9395; margin-bottom:7px; text-transform:uppercase; letter-spacing:.06em;">DNI</div><div style="background:#fff; border:1px solid #E0D9CC; border-radius:14px; padding:15px 16px; font-size:17px; font-weight:600;">6.221.034</div></div></div>
+                <div><div style="font-size:13px; font-weight:600; color:#8A9395; margin-bottom:7px; text-transform:uppercase; letter-spacing:.06em;">Dirección</div><div style="background:#fff; border:1px solid #E0D9CC; border-radius:14px; padding:15px 16px; font-size:17px; font-weight:600;">Av. Rivadavia 4820, CABA</div></div>
+              </div>
+            </div>
+            </sc-if>
+
+            <!-- step 2 médicos -->
+            <sc-if value="{{ ob2 }}" hint-placeholder-val="{{ true }}">
+            <div style="animation:almaIn .35s ease;">
+              <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:30px; line-height:1.12; letter-spacing:-0.025em; margin:0 0 6px;">Tus datos<br>médicos</h1>
+              <p style="font-size:16px; color:#5B6567; margin:0 0 26px; line-height:1.5;">Lo esencial para una emergencia. Visible en tu QR médico.</p>
+              <div style="display:flex; flex-direction:column; gap:16px;">
+                <div style="display:flex; gap:12px;"><div style="flex:1;"><div style="font-size:13px; font-weight:600; color:#8A9395; margin-bottom:7px; text-transform:uppercase; letter-spacing:.06em;">Grupo sanguíneo</div><div style="background:#fff; border:1px solid #E0D9CC; border-radius:14px; padding:15px 16px; font-size:17px; font-weight:700; color:#FF6F5C;">0+</div></div><div style="flex:1.3;"><div style="font-size:13px; font-weight:600; color:#8A9395; margin-bottom:7px; text-transform:uppercase; letter-spacing:.06em;">Obra social</div><div style="background:#fff; border:1px solid #E0D9CC; border-radius:14px; padding:15px 16px; font-size:17px; font-weight:600;">PAMI</div></div></div>
+                <div><div style="font-size:13px; font-weight:600; color:#8A9395; margin-bottom:7px; text-transform:uppercase; letter-spacing:.06em;">Condiciones</div><div style="background:#fff; border:1px solid #E0D9CC; border-radius:14px; padding:15px 16px; font-size:17px; font-weight:600;">Hipertensión · Diabetes tipo 2</div></div>
+                <div><div style="font-size:13px; font-weight:600; color:#8A9395; margin-bottom:7px; text-transform:uppercase; letter-spacing:.06em;">Alergias</div><div style="background:#FBEDE9; border:1px solid #F3D3C9; border-radius:14px; padding:15px 16px; font-size:17px; font-weight:600; color:#B23B28;">Penicilina</div></div>
+              </div>
+            </div>
+            </sc-if>
+
+            <!-- step 3 contacto -->
+            <sc-if value="{{ ob3 }}" hint-placeholder-val="{{ true }}">
+            <div style="animation:almaIn .35s ease;">
+              <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:30px; line-height:1.12; letter-spacing:-0.025em; margin:0 0 6px;">Tu contacto<br>prioritario</h1>
+              <p style="font-size:16px; color:#5B6567; margin:0 0 26px; line-height:1.5;">A quién avisamos primero si activás una emergencia.</p>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="1">
+                <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:15px 16px; display:flex; align-items:center; gap:13px; box-shadow:0 12px 26px -22px rgba(12,94,99,.5); animation:almaIn .3s ease;">
+                  <div style="width:48px; height:48px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:17px; flex:none; background:{{ c.color }};">{{ c.ini }}</div>
+                  <div style="flex:1; min-width:0;"><div style="display:flex; align-items:center; gap:8px;"><span style="font-size:16.5px; font-weight:700; color:#222A2C;">{{ c.name }}</span><sc-if value="{{ c.primary }}" hint-placeholder-val="{{ false }}"><span style="background:#DCF4EE; color:#0C5E63; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px;">1°</span></sc-if></div><div style="font-size:14px; color:#5B6567; margin-top:1px;">{{ c.rel }} · {{ c.phone }}</div></div>
+                </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ canAddContact }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ addContact }}" style="width:100%; margin-top:12px; background:#fff; border:1px dashed #C9B8A2; border-radius:16px; padding:15px; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:15px; color:#0C5E63; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                Agregar otro contacto
+              </button>
+              </sc-if>
+            </div>
+            </sc-if>
+
+            <div style="flex:1;"></div>
+            <button onClick="{{ obNext }}" style="width:100%; background:#12A594; color:#fff; border:none; border-radius:18px; padding:18px; font-family:'Hanken Grotesk',sans-serif; font-weight:700; font-size:18px; cursor:pointer; box-shadow:0 16px 30px -16px rgba(12,94,99,.6); margin-top:20px;">Continuar</button>
+          </div>
+          </sc-if>
+
+          <!-- step 4 listo -->
+          <sc-if value="{{ ob4 }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:60px 40px 56px;">
+            <sc-if value="{{ saving }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <div style="position:relative; width:128px; height:128px; display:flex; align-items:center; justify-content:center; margin-bottom:30px;">
+                <div style="position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(18,165,148,.2) 0%, rgba(18,165,148,0) 70%); animation:almaPulse 3s ease-in-out infinite;"></div>
+                <div style="position:absolute; width:108px; height:108px; border-radius:50%; border:5px solid #E5DCCD; border-top-color:#12A594; animation:almaSpin 1s linear infinite;"></div>
+                <svg viewBox="0 0 100 100" fill="none" style="width:52px; height:52px;"><path d="M11.5 64 A39 39 0 0 1 88.5 64" stroke="#BDEDE4" stroke-width="6" stroke-linecap="round"/><path d="M22 65 A28 28 0 0 1 78 65" stroke="#5FD7C4" stroke-width="6" stroke-linecap="round"/><path d="M32.5 66 A17.5 17.5 0 0 1 67.5 66" stroke="#0C5E63" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="66" r="8" fill="#0C5E63"/></svg>
+              </div>
+              <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:28px; letter-spacing:-0.025em; margin:0 0 10px;">Guardando tu perfil</h1>
+              <p style="font-size:16px; color:#5B6567; line-height:1.5; max-width:280px; margin:0 0 26px;">Dejamos todo listo para cuidarte.</p>
+              <div style="width:200px; height:7px; border-radius:999px; background:#E5DCCD; overflow:hidden;"><div style="height:100%; border-radius:999px; background:linear-gradient(90deg,#3BD9C4,#12A594); animation:almaProg 2.6s ease-out forwards;"></div></div>
+            </div>
+            </sc-if>
+            <sc-if value="{{ obSaved }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:column; align-items:center; animation:almaIn .4s ease;">
+              <div style="position:relative; width:140px; height:140px; display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+                <div style="position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(18,165,148,.22) 0%, rgba(18,165,148,0) 70%); animation:almaPulse 3.5s ease-in-out infinite;"></div>
+                <div style="width:96px; height:96px; border-radius:50%; background:#12A594; display:flex; align-items:center; justify-content:center; box-shadow:0 18px 36px -16px rgba(12,94,99,.6);">
+                  <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+              </div>
+              <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:32px; letter-spacing:-0.025em; margin:0 0 10px;">Todo listo, Rosa</h1>
+              <p style="font-size:17px; color:#5B6567; line-height:1.5; max-width:280px; margin:0;">Tu perfil está activo. Estamos contigo en cada momento.</p>
+            </div>
+            </sc-if>
+          </div>
+          </sc-if>
+
+        </div>
+        </sc-if>
+
+        <!-- ============ HOME (adherido) ============ -->
+        <sc-if value="{{ scHome }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; padding:58px 22px 24px;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:6px;">
+            <div>
+              <div style="font-size:16px; color:#5B6567;">Buenos días,</div>
+              <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:32px; letter-spacing:-0.025em; line-height:1; margin-bottom:9px;">{{ userName }}</div>
+              <div style="display:inline-flex; align-items:center; gap:7px; background:#EAF7F2; border:1px solid #CDEAE1; border-radius:999px; padding:5px 13px 5px 9px;"><span style="width:7px; height:7px; border-radius:50%; background:#12A594;"></span><span style="font-size:12.5px; font-weight:600; color:#0C5E63;">ALMA Watch · conectada</span></div>
+            </div>
+            <button onClick="{{ goAlertas }}" style="position:relative; width:46px; height:46px; border-radius:14px; background:#fff; border:1px solid #ECE5DA; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+              <span style="position:absolute; top:9px; right:11px; width:9px; height:9px; border-radius:50%; background:#FF6F5C; border:2px solid #fff;"></span>
+            </button>
+          </div>
+
+          <!-- SOS -->
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; min-height:300px;">
+            <div style="position:relative; width:236px; height:236px; display:flex; align-items:center; justify-content:center;">
+              <sc-if value="{{ sosHolding }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute; width:236px; height:236px; border-radius:50%; background:conic-gradient(#12A594 {{ holdPct }}%, rgba(18,165,148,.16) 0);"></div>
+              <div style="position:absolute; width:208px; height:208px; border-radius:50%; background:#F6F1E9;"></div>
+              </sc-if>
+              <sc-if value="{{ sosIdle }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute; width:236px; height:236px; border-radius:50%; background:radial-gradient(circle, rgba(255,111,92,.22) 0%, rgba(255,111,92,0) 70%); animation:almaPulse 3.2s ease-in-out infinite;"></div>
+              </sc-if>
+              <button onPointerDown="{{ startHold }}" onPointerUp="{{ cancelHold }}" onPointerLeave="{{ cancelHold }}" style="position:relative; width:182px; height:182px; border-radius:50%; border:none; cursor:pointer; background:linear-gradient(160deg,#FF8064,#F1543C); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#fff; box-shadow:0 22px 42px -16px rgba(225,83,61,.75); touch-action:none; user-select:none;">
+                <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:30px; letter-spacing:.04em;">SOS</span>
+              </button>
+            </div>
+            <div style="font-size:16px; color:#5B6567; text-align:center; font-weight:500;">
+              <sc-if value="{{ sosHolding }}" hint-placeholder-val="{{ false }}"><span style="color:#0C5E63; font-weight:700;">Soltá para cancelar…</span></sc-if>
+              <sc-if value="{{ sosIdle }}" hint-placeholder-val="{{ true }}"><span>Mantené pulsado para pedir ayuda</span></sc-if>
+            </div>
+          </div>
+
+          <!-- vitales -->
+          <button onClick="{{ goVitales }}" style="width:100%; text-align:left; background:linear-gradient(150deg,#0E6B6E 0%,#0A4F57 100%); border:none; border-radius:20px; padding:16px 18px; color:#fff; cursor:pointer; display:flex; align-items:center; gap:13px; box-shadow:0 22px 40px -24px rgba(10,79,87,.9); position:relative; overflow:hidden; margin-top:6px; margin-bottom:12px;">
+            <div style="position:absolute; top:-44px; right:-24px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(64,224,201,.32), rgba(64,224,201,0) 70%);"></div>
+            <span style="position:relative; width:46px; height:46px; border-radius:14px; background:rgba(255,143,122,.22); display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="24" height="24" fill="#FF8064" style="animation:almaHeart .95s ease-in-out infinite;"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11Z"/></svg></span>
+            <div style="position:relative; flex:1; display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:30px; line-height:1; letter-spacing:-0.02em;">{{ bpm }}</span><span style="font-size:13px; color:rgba(232,250,246,.78);">lpm</span></div>
+            <div style="position:relative; text-align:right; padding-right:11px; border-right:1px solid rgba(255,255,255,.18); margin-right:3px;"><div style="font-size:15px; font-weight:700;">{{ bpStr }}</div><div style="font-size:11px; color:rgba(232,250,246,.7);">mmHg</div></div>
+            <div style="position:relative; text-align:right; margin-right:6px;"><div style="font-size:15px; font-weight:700;">{{ spo2 }}%</div><div style="font-size:11px; color:rgba(232,250,246,.7);">SpO₂</div></div>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgba(159,240,226,.85)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position:relative; flex:none;"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <!-- quick access -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:0;">
+            <button onClick="{{ goQr }}" style="text-align:left; background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px; cursor:pointer; font-family:inherit; box-shadow:0 14px 30px -24px rgba(12,94,99,.65);">
+              <span style="width:40px; height:40px; border-radius:12px; background:#DCF4EE; display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 21v.01M17 21h.01M21 17h.01"/></svg></span>
+              <span style="font-size:15.5px; font-weight:700; color:#222A2C;">QR médico</span>
+            </button>
+            <button onClick="{{ goUbic }}" style="text-align:left; background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px; cursor:pointer; font-family:inherit; box-shadow:0 14px 30px -24px rgba(12,94,99,.65);">
+              <span style="width:40px; height:40px; border-radius:12px; background:#DCF4EE; display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span style="font-size:15.5px; font-weight:700; color:#222A2C;">Mi ubicación</span>
+            </button>
+            <button onClick="{{ goHistoria }}" style="text-align:left; background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px; cursor:pointer; font-family:inherit; box-shadow:0 14px 30px -24px rgba(12,94,99,.65);">
+              <span style="width:40px; height:40px; border-radius:12px; background:#DCF4EE; display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span>
+              <span style="font-size:15.5px; font-weight:700; color:#222A2C;">Historia clínica</span>
+            </button>
+            <button onClick="{{ goContactos }}" style="text-align:left; background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px; cursor:pointer; font-family:inherit; box-shadow:0 14px 30px -24px rgba(12,94,99,.65);">
+              <span style="width:40px; height:40px; border-radius:12px; background:#DCF4EE; display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <span style="font-size:15.5px; font-weight:700; color:#222A2C;">Mis contactos</span>
+            </button>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ============ PERFIL ============ -->
+        <sc-if value="{{ scPerfil }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 20px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+            <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:28px; letter-spacing:-0.02em; margin:0;">Mi perfil</h1>
+            <button style="background:#fff; border:1px solid #E0D9CC; border-radius:999px; padding:9px 16px; font-family:inherit; font-weight:600; font-size:14px; color:#0C5E63; cursor:pointer; display:flex; align-items:center; gap:6px;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Editar</button>
+          </div>
+
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:20px; padding:22px; display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+            <div style="width:64px; height:64px; border-radius:50%; background:linear-gradient(160deg,#13888A,#0A4F57); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:24px; flex:none;">RM</div>
+            <div style="flex:1;"><div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:21px; color:#222A2C;">Rosa B. Méndez</div><div style="font-size:14.5px; color:#5B6567;">78 años · Adherida ALMA</div></div>
+          </div>
+
+          <div style="font-size:13px; font-weight:700; color:#8A9395; text-transform:uppercase; letter-spacing:.08em; margin:0 4px 10px;">Datos personales</div>
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; overflow:hidden; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #F0EBE2;"><span style="color:#5B6567; font-size:15px;">Fecha de nacimiento</span><span style="font-weight:600; font-size:15px;">14/03/1948</span></div>
+            <div style="display:flex; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #F0EBE2;"><span style="color:#5B6567; font-size:15px;">DNI</span><span style="font-weight:600; font-size:15px;">6.221.034</span></div>
+            <div style="display:flex; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #F0EBE2;"><span style="color:#5B6567; font-size:15px;">Dirección</span><span style="font-weight:600; font-size:15px; text-align:right; max-width:60%;">Av. Rivadavia 4820</span></div>
+            <div style="display:flex; justify-content:space-between; padding:15px 18px;"><span style="color:#5B6567; font-size:15px;">Teléfono</span><span style="font-weight:600; font-size:15px;">+54 11 4521 8830</span></div>
+          </div>
+
+          <div style="font-size:13px; font-weight:700; color:#8A9395; text-transform:uppercase; letter-spacing:.08em; margin:0 4px 10px;">Datos médicos</div>
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; overflow:hidden; margin-bottom:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #F0EBE2;"><span style="color:#5B6567; font-size:15px;">Grupo sanguíneo</span><span style="background:#FBEDE9; color:#E0432D; font-weight:700; font-size:15px; padding:4px 12px; border-radius:999px;">0+</span></div>
+            <div style="display:flex; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #F0EBE2;"><span style="color:#5B6567; font-size:15px;">Obra social</span><span style="font-weight:600; font-size:15px;">PAMI · 6221034/00</span></div>
+            <div style="display:flex; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #F0EBE2;"><span style="color:#5B6567; font-size:15px;">Condiciones</span><span style="font-weight:600; font-size:15px; text-align:right; max-width:58%;">Hipertensión · Diabetes 2</span></div>
+            <div style="display:flex; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #F0EBE2;"><span style="color:#5B6567; font-size:15px;">Alergias</span><span style="font-weight:700; font-size:15px; color:#B23B28;">Penicilina</span></div>
+            <div style="display:flex; justify-content:space-between; padding:15px 18px;"><span style="color:#5B6567; font-size:15px;">Medicación</span><span style="font-weight:600; font-size:15px; text-align:right; max-width:58%;">Enalapril · Metformina</span></div>
+          </div>
+
+          <button onClick="{{ goContactos }}" style="width:100%; background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px 18px; display:flex; align-items:center; gap:12px; cursor:pointer; font-family:inherit;">
+            <span style="width:38px; height:38px; border-radius:11px; background:#DCF4EE; display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+            <span style="flex:1; text-align:left; font-weight:700; font-size:16px;">Contactos prioritarios</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C9B8A2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        </sc-if>
+
+        <!-- ============ CONTACTOS ============ -->
+        <sc-if value="{{ scContactos }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 40px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:8px;">
+            <button onClick="{{ goHome }}" style="width:40px; height:40px; border-radius:12px; border:1px solid #E0D9CC; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0C5E63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:26px; letter-spacing:-0.02em; margin:0;">Contactos</h1>
+          </div>
+          <p style="font-size:15px; color:#5B6567; margin:0 0 20px; line-height:1.5;">A quiénes avisamos si activás una emergencia, en orden.</p>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="3">
+            <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px; display:flex; align-items:center; gap:14px;">
+              <div style="width:52px; height:52px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; flex:none; background:{{ c.color }};">{{ c.ini }}</div>
+              <div style="flex:1; min-width:0;"><div style="display:flex; align-items:center; gap:8px;"><span style="font-size:17px; font-weight:700; color:#222A2C;">{{ c.name }}</span><sc-if value="{{ c.primary }}" hint-placeholder-val="{{ false }}"><span style="background:#DCF4EE; color:#0C5E63; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px;">1°</span></sc-if></div><div style="font-size:14px; color:#5B6567; margin-top:2px;">{{ c.rel }} · {{ c.phone }}</div></div>
+              <button style="width:44px; height:44px; border-radius:50%; border:none; background:#12A594; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></button>
+            </div>
+            </sc-for>
+          </div>
+<sc-if value="{{ canAddContact }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ addContact }}" style="width:100%; margin-top:14px; background:#fff; border:1px dashed #C9B8A2; border-radius:16px; padding:16px; font-family:inherit; font-weight:600; font-size:15px; color:#0C5E63; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Agregar contacto</button>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <!-- ============ HISTORIA CLÍNICA ============ -->
+        <sc-if value="{{ scHistoria }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 20px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+            <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:28px; letter-spacing:-0.02em; margin:0;">Historia clínica</h1>
+            <button onClick="{{ goUpload }}" style="width:46px; height:46px; border-radius:14px; background:#12A594; border:none; display:flex; align-items:center; justify-content:center; cursor:pointer;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-bottom:18px; overflow-x:auto; padding-bottom:2px;">
+            <button onClick="{{ setHistTodos }}" style="{{ histTodoStyle }}; flex:none;">Todos</button>
+            <button onClick="{{ setHistEst }}" style="{{ histEstStyle }}; flex:none;">Estudios</button>
+            <button onClick="{{ setHistRec }}" style="{{ histRecStyle }}; flex:none;">Recetas</button>
+            <button onClick="{{ setHistCert }}" style="{{ histCertStyle }}; flex:none;">Certificados</button>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <sc-for list="{{ docs }}" as="d" hint-placeholder-count="4">
+            <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:15px 16px; display:flex; align-items:center; gap:14px;">
+              <span style="width:44px; height:44px; border-radius:12px; background:#F3EEE5; display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+              <div style="flex:1; min-width:0;"><div style="font-size:16px; font-weight:700; color:#222A2C;">{{ d.title }}</div><div style="font-size:13.5px; color:#8A9395; margin-top:2px;">{{ d.sub }} · {{ d.date }}</div></div>
+              <span style="font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:999px; flex:none; background:{{ d.tagBg }}; color:{{ d.tagColor }};">{{ d.tag }}</span>
+            </div>
+            </sc-for>
+          </div>
+
+          <div style="font-size:13px; font-weight:700; color:#8A9395; text-transform:uppercase; letter-spacing:.08em; margin:24px 4px 10px;">Antecedentes relevantes</div>
+          <div style="background:#EAF7F2; border:1px solid #CDEAE1; border-radius:18px; padding:18px;">
+            <div style="font-size:15px; line-height:1.7; color:#3E4A4C;">Colecistectomía (2019) · Marcapasos (2021) · Sin antecedentes alérgicos a alimentos · No fumadora.</div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ============ CARGA DE DOCUMENTO ============ -->
+        <sc-if value="{{ scUpload }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 40px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+            <button onClick="{{ goHistoria }}" style="width:40px; height:40px; border-radius:12px; border:1px solid #E0D9CC; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0C5E63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:26px; letter-spacing:-0.02em; margin:0;">Cargar documento</h1>
+          </div>
+
+          <div style="font-size:13px; font-weight:700; color:#8A9395; text-transform:uppercase; letter-spacing:.08em; margin:0 4px 10px;">Tipo de documento</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:24px;">
+            <div style="background:#12A594; color:#fff; border-radius:14px; padding:14px 16px; font-weight:700; font-size:15px;">Estudio</div>
+            <div style="background:#fff; border:1px solid #E0D9CC; color:#5B6567; border-radius:14px; padding:14px 16px; font-weight:600; font-size:15px;">Receta</div>
+            <div style="background:#fff; border:1px solid #E0D9CC; color:#5B6567; border-radius:14px; padding:14px 16px; font-weight:600; font-size:15px;">Certificado</div>
+            <div style="background:#fff; border:1px solid #E0D9CC; color:#5B6567; border-radius:14px; padding:14px 16px; font-weight:600; font-size:15px;">Otro</div>
+          </div>
+
+          <div style="border:2px dashed #C9D9CF; border-radius:22px; background:#fff; padding:44px 24px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px;">
+            <span style="width:64px; height:64px; border-radius:50%; background:#DCF4EE; display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg></span>
+            <div><div style="font-size:17px; font-weight:700; color:#222A2C;">Tocá para subir</div><div style="font-size:14.5px; color:#8A9395; margin-top:4px;">Sacá una foto o elegí un archivo PDF</div></div>
+            <div style="display:flex; gap:10px; margin-top:4px;"><span style="background:#F3EEE5; color:#5B6567; font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px;">📷 Cámara</span><span style="background:#F3EEE5; color:#5B6567; font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px;">Archivos</span></div>
+          </div>
+
+          <button onClick="{{ goHistoria }}" style="width:100%; margin-top:24px; background:#12A594; color:#fff; border:none; border-radius:18px; padding:18px; font-family:inherit; font-weight:700; font-size:18px; cursor:pointer; box-shadow:0 16px 30px -16px rgba(12,94,99,.6);">Guardar en mi historia</button>
+        </div>
+        </sc-if>
+
+        <!-- ============ QR MÉDICO ============ -->
+        <sc-if value="{{ scQr }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 20px;">
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:28px; letter-spacing:-0.02em; margin:0 0 4px;">QR médico</h1>
+          <p style="font-size:15px; color:#5B6567; margin:0 0 22px; line-height:1.5;">Mostralo a un médico o emergencias para ver tus datos al instante.</p>
+
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:24px; padding:26px; box-shadow:0 20px 44px -28px rgba(12,94,99,.4);">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+              <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(160deg,#13888A,#0A4F57); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:17px;">RM</div>
+              <div><div style="font-weight:700; font-size:17px;">Rosa B. Méndez</div><div style="font-size:13.5px; color:#8A9395;">Adherida ALMA · 0+</div></div>
+            </div>
+            <div style="width:200px; height:200px; margin:0 auto; padding:10px;">{{ qrSvg }}</div>
+            <div style="display:flex; justify-content:center; gap:10px; margin-top:16px; flex-wrap:wrap;">
+              <span style="background:#FBEDE9; color:#B23B28; font-size:12.5px; font-weight:700; padding:6px 12px; border-radius:999px;">Alergia: Penicilina</span>
+              <span style="background:#DCF4EE; color:#0C5E63; font-size:12.5px; font-weight:700; padding:6px 12px; border-radius:999px;">Hipertensión</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; margin-top:18px;">
+            <button style="flex:1; background:#12A594; color:#fff; border:none; border-radius:16px; padding:15px; font-family:inherit; font-weight:700; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4M12 2v14"/></svg>Compartir</button>
+            <button style="flex:1; background:#fff; color:#0C5E63; border:1px solid #E0D9CC; border-radius:16px; padding:15px; font-family:inherit; font-weight:700; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Descargar</button>
+          </div>
+          <div style="background:#EAF7F2; border-radius:16px; padding:15px 18px; margin-top:14px; display:flex; gap:12px; align-items:flex-start;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#12A594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:1px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span style="font-size:14px; color:#3E4A4C; line-height:1.5;">Tus datos médicos básicos son visibles sin desbloquear el teléfono.</span></div>
+        </div>
+        </sc-if>
+
+        <!-- ============ UBICACIÓN ============ -->
+        <sc-if value="{{ scUbic }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 40px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+            <button onClick="{{ goHome }}" style="width:40px; height:40px; border-radius:12px; border:1px solid #E0D9CC; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0C5E63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:26px; letter-spacing:-0.02em; margin:0;">Mi ubicación</h1>
+          </div>
+
+          <div style="position:relative; height:280px; border-radius:22px; overflow:hidden; background:linear-gradient(135deg,#E7F0EC 0%,#DCEAE5 100%); border:1px solid #E0D9CC;">
+            <div style="position:absolute; top:30%; left:-10%; width:120%; height:14px; background:#fff; opacity:.8; transform:rotate(-8deg);"></div>
+            <div style="position:absolute; top:64%; left:-10%; width:120%; height:10px; background:#fff; opacity:.7; transform:rotate(-8deg);"></div>
+            <div style="position:absolute; top:-10%; left:38%; width:13px; height:120%; background:#fff; opacity:.75; transform:rotate(7deg);"></div>
+            <div style="position:absolute; top:-10%; left:72%; width:9px; height:120%; background:#fff; opacity:.6; transform:rotate(7deg);"></div>
+            <div style="position:absolute; top:46%; left:14%; width:60px; height:50px; background:#D2E6DE; border-radius:6px;"></div>
+            <div style="position:absolute; top:18%; left:54%; width:80px; height:64px; background:#D2E6DE; border-radius:6px;"></div>
+            <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center;">
+              <div style="position:relative; display:flex; align-items:center; justify-content:center;">
+                <div style="position:absolute; width:60px; height:60px; border-radius:50%; background:rgba(18,165,148,.25); animation:almaPulse 3s ease-in-out infinite;"></div>
+                <svg viewBox="0 0 24 24" width="42" height="42" fill="#12A594" stroke="#fff" stroke-width="1.5"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Z"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:18px; margin-top:16px;">
+            <div style="display:flex; align-items:center; gap:12px;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><div><div style="font-weight:700; font-size:16px;">Av. Rivadavia 4820, CABA</div><div style="font-size:13.5px; color:#8A9395;">Actualizada hace 2 minutos</div></div></div>
+          </div>
+
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px 18px; margin-top:12px; display:flex; align-items:center; justify-content:space-between;">
+            <div><div style="font-weight:700; font-size:16px;">Compartir ubicación</div><div style="font-size:13.5px; color:#8A9395;">Con tus contactos prioritarios</div></div>
+            <button onClick="{{ toggleLoc }}" style="{{ locToggleStyle }}"><span style="{{ locKnobStyle }}"></span></button>
+          </div>
+
+          <button style="width:100%; margin-top:16px; background:linear-gradient(160deg,#FF8064,#F1543C); color:#fff; border:none; border-radius:18px; padding:18px; font-family:inherit; font-weight:700; font-size:17px; cursor:pointer; box-shadow:0 16px 30px -16px rgba(225,83,61,.6);">Compartir ahora en emergencia</button>
+        </div>
+        </sc-if>
+
+        <!-- ============ ALERTAS ============ -->
+        <sc-if value="{{ scAlertas }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 40px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+            <button onClick="{{ goHome }}" style="width:40px; height:40px; border-radius:12px; border:1px solid #E0D9CC; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0C5E63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:26px; letter-spacing:-0.02em; margin:0;">Alertas</h1>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="3">
+            <div style="border:1px solid #ECE5DA; border-radius:18px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start; background:{{ a.bg }};">
+              <span style="width:11px; height:11px; border-radius:50%; margin-top:6px; flex:none; background:{{ a.dot }};"></span>
+              <div style="flex:1;"><div style="font-size:16px; font-weight:700; color:#222A2C;">{{ a.title }}</div><div style="font-size:14px; color:#5B6567; margin-top:2px;">{{ a.sub }}</div></div>
+              <span style="font-size:12.5px; color:#8A9395; flex:none; font-weight:500;">{{ a.time }}</span>
+            </div>
+            </sc-for>
+          </div>
+          <div style="background:#EAF7F2; border-radius:16px; padding:15px 18px; margin-top:16px; display:flex; gap:12px; align-items:flex-start;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#12A594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:1px;"><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span style="font-size:14px; color:#3E4A4C; line-height:1.5;">Configurá qué avisos recibís y a quién se notifica en cada caso.</span></div>
+        </div>
+        </sc-if>
+
+        <!-- ============ FAMILIAR · HOME ============ -->
+        <sc-if value="{{ scFamHome }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 20px;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:18px;">
+            <div><div style="font-size:15px; color:#5B6567;">Estás cuidando a</div><div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:30px; letter-spacing:-0.025em; line-height:1;">Rosa</div></div>
+            <div style="width:50px; height:50px; border-radius:50%; background:linear-gradient(160deg,#13888A,#0A4F57); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px;">RM</div>
+          </div>
+
+          <div style="background:linear-gradient(150deg,#0E6B6E,#0A4F57); border-radius:22px; padding:22px; color:#fff; position:relative; overflow:hidden; margin-bottom:14px;">
+            <div style="position:absolute; top:-50px; right:-30px; width:160px; height:160px; border-radius:50%; background:radial-gradient(circle, rgba(64,224,201,.35), rgba(64,224,201,0) 70%);"></div>
+            <div style="position:relative; display:flex; align-items:center; gap:12px;">
+              <span style="width:44px; height:44px; border-radius:50%; background:rgba(159,240,226,.2); display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg></span>
+              <div><div style="font-size:20px; font-weight:700;">Todo en calma</div><div style="font-size:14px; color:rgba(232,250,246,.8);">Sin alertas activas · al día</div></div>
+            </div>
+          </div>
+
+<button onClick="{{ goFamVitales }}" style="width:100%; text-align:left; background:linear-gradient(150deg,#0E6B6E 0%,#0A4F57 100%); border:none; border-radius:20px; padding:16px 18px; color:#fff; cursor:pointer; display:flex; align-items:center; gap:13px; box-shadow:0 22px 40px -24px rgba(10,79,87,.9); position:relative; overflow:hidden; margin-bottom:14px;">
+            <div style="position:absolute; top:-44px; right:-24px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(64,224,201,.32), rgba(64,224,201,0) 70%);"></div>
+            <span style="position:relative; width:46px; height:46px; border-radius:14px; background:rgba(255,143,122,.22); display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="24" height="24" fill="#FF8064" style="animation:almaHeart .95s ease-in-out infinite;"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11Z"/></svg></span>
+            <div style="position:relative; flex:1;"><div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; line-height:1; letter-spacing:-0.02em;">{{ bpm }}</span><span style="font-size:12.5px; color:rgba(232,250,246,.78);">lpm · {{ bpStr }} mmHg</span></div><div style="font-size:12.5px; color:rgba(232,250,246,.7); margin-top:3px;">Signos vitales · en vivo</div></div>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgba(159,240,226,.85)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position:relative; flex:none;"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <button onClick="{{ goFamUbic }}" style="width:100%; text-align:left; background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:16px 18px; display:flex; align-items:center; gap:14px; cursor:pointer; font-family:inherit; margin-bottom:14px; box-shadow:0 14px 30px -24px rgba(12,94,99,.6);">
+            <span style="width:42px; height:42px; border-radius:12px; background:#DCF4EE; display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div style="flex:1;"><div style="font-size:16px; font-weight:700;">Av. Rivadavia 4820</div><div style="font-size:13.5px; color:#8A9395;">Última ubicación · hace 2 min</div></div>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C9B8A2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+            <button style="background:#12A594; color:#fff; border:none; border-radius:18px; padding:18px; font-family:inherit; font-weight:700; font-size:15px; cursor:pointer; display:flex; flex-direction:column; gap:8px; align-items:flex-start;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Llamar a Rosa</button>
+            <button onClick="{{ goFamPerfil }}" style="background:#fff; border:1px solid #ECE5DA; color:#222A2C; border-radius:18px; padding:18px; font-family:inherit; font-weight:700; font-size:15px; cursor:pointer; display:flex; flex-direction:column; gap:8px; align-items:flex-start;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Perfil médico</button>
+          </div>
+
+          <button onClick="{{ goFamAlerta }}" style="width:100%; background:#FBEDE9; border:1px solid #F3D3C9; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; cursor:pointer; font-family:inherit;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E0432D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            <span style="flex:1; text-align:left; font-size:14.5px; font-weight:600; color:#B23B28;">Ver cómo se ve una emergencia</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#D88" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        </sc-if>
+
+        <!-- ============ FAMILIAR · ALERTA EMERGENCIA ============ -->
+        <sc-if value="{{ scFamAlerta }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; background:linear-gradient(168deg,#FF7058,#E0432D); padding:74px 22px 30px; color:#fff;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:22px;">
+            <button onClick="{{ goFamHome }}" style="width:40px; height:40px; border-radius:12px; border:none; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <span style="font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.85);">Emergencia activa</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px;">
+            <div style="position:relative; width:64px; height:64px; flex:none; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; inset:0; border-radius:50%; background:rgba(255,255,255,.2); animation:almaPulse 2.4s ease-in-out infinite;"></div><div style="width:54px; height:54px; border-radius:50%; background:#fff; color:#E0432D; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:19px;">RM</div></div>
+            <div><div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:26px; letter-spacing:-0.02em;">Rosa pidió ayuda</div><div style="font-size:15px; color:rgba(255,255,255,.85);">Hace 1 minuto · 09:14</div></div>
+          </div>
+
+          <div style="position:relative; height:180px; border-radius:20px; overflow:hidden; background:linear-gradient(135deg,#F4E2DC,#EAD2C9); margin-bottom:14px;">
+            <div style="position:absolute; top:34%; left:-10%; width:120%; height:12px; background:#fff; opacity:.7; transform:rotate(-7deg);"></div>
+            <div style="position:absolute; top:-10%; left:46%; width:11px; height:120%; background:#fff; opacity:.65; transform:rotate(6deg);"></div>
+            <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center;"><div style="position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; width:54px; height:54px; border-radius:50%; background:rgba(224,67,45,.3); animation:almaPulse 2s ease-in-out infinite;"></div><svg viewBox="0 0 24 24" width="40" height="40" fill="#E0432D" stroke="#fff" stroke-width="1.5"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Z"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg></div></div>
+          </div>
+          <div style="background:rgba(255,255,255,.14); border-radius:14px; padding:13px 16px; margin-bottom:18px; display:flex; align-items:center; gap:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span style="font-size:14.5px; font-weight:600;">Av. Rivadavia 4820 · ubicación en vivo</span></div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <button style="width:100%; background:#fff; color:#E0432D; border:none; border-radius:18px; padding:18px; font-family:inherit; font-weight:700; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E0432D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Llamar a Rosa ahora</button>
+            <button onClick="{{ goFamPerfil }}" style="width:100%; background:rgba(255,255,255,.16); color:#fff; border:none; border-radius:18px; padding:16px; font-family:inherit; font-weight:700; font-size:16px; cursor:pointer;">Ver perfil médico</button>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ============ FAMILIAR · UBICACIÓN ============ -->
+        <sc-if value="{{ scFamUbic }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 20px;">
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:28px; letter-spacing:-0.02em; margin:0 0 16px;">Ubicación de Rosa</h1>
+          <div style="position:relative; height:340px; border-radius:22px; overflow:hidden; background:linear-gradient(135deg,#E7F0EC 0%,#DCEAE5 100%); border:1px solid #E0D9CC;">
+            <div style="position:absolute; top:28%; left:-10%; width:120%; height:14px; background:#fff; opacity:.8; transform:rotate(-8deg);"></div>
+            <div style="position:absolute; top:60%; left:-10%; width:120%; height:10px; background:#fff; opacity:.7; transform:rotate(-8deg);"></div>
+            <div style="position:absolute; top:-10%; left:36%; width:13px; height:120%; background:#fff; opacity:.75; transform:rotate(7deg);"></div>
+            <div style="position:absolute; top:-10%; left:70%; width:9px; height:120%; background:#fff; opacity:.6; transform:rotate(7deg);"></div>
+            <div style="position:absolute; top:44%; left:12%; width:70px; height:54px; background:#D2E6DE; border-radius:6px;"></div>
+            <div style="position:absolute; top:16%; left:56%; width:88px; height:70px; background:#D2E6DE; border-radius:6px;"></div>
+            <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center;"><div style="position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; width:64px; height:64px; border-radius:50%; background:rgba(18,165,148,.25); animation:almaPulse 3s ease-in-out infinite;"></div><svg viewBox="0 0 24 24" width="44" height="44" fill="#12A594" stroke="#fff" stroke-width="1.5"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Z"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg></div></div>
+          </div>
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:18px; margin-top:16px;">
+            <div style="font-weight:700; font-size:17px;">Av. Rivadavia 4820, CABA</div>
+            <div style="font-size:14px; color:#8A9395; margin-top:3px;">En casa · actualizada hace 2 minutos</div>
+          </div>
+          <button style="width:100%; margin-top:14px; background:#12A594; color:#fff; border:none; border-radius:18px; padding:17px; font-family:inherit; font-weight:700; font-size:16px; cursor:pointer;">Cómo llegar</button>
+        </div>
+        </sc-if>
+
+        <!-- ============ FAMILIAR · HISTORIA (perfil médico solo lectura) ============ -->
+        <sc-if value="{{ scFamHistoria }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 20px;">
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:28px; letter-spacing:-0.02em; margin:0 0 16px;">Historia de Rosa</h1>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <sc-for list="{{ docs }}" as="d" hint-placeholder-count="4">
+            <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; padding:15px 16px; display:flex; align-items:center; gap:14px;">
+              <span style="width:44px; height:44px; border-radius:12px; background:#F3EEE5; display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E63" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+              <div style="flex:1; min-width:0;"><div style="font-size:16px; font-weight:700; color:#222A2C;">{{ d.title }}</div><div style="font-size:13.5px; color:#8A9395; margin-top:2px;">{{ d.sub }} · {{ d.date }}</div></div>
+              <span style="font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:999px; flex:none; background:{{ d.tagBg }}; color:{{ d.tagColor }};">{{ d.tag }}</span>
+            </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ============ FAMILIAR · PERFIL MÉDICO (solo lectura) ============ -->
+        <sc-if value="{{ scFamPerfil }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 40px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+            <button onClick="{{ goFamHome }}" style="width:40px; height:40px; border-radius:12px; border:1px solid #E0D9CC; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0C5E63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:25px; letter-spacing:-0.02em; margin:0;">Perfil médico</h1>
+          </div>
+          <div style="background:#0A4F57; border-radius:20px; padding:20px; color:#fff; margin-bottom:18px; display:flex; align-items:center; gap:14px;">
+            <div style="width:56px; height:56px; border-radius:50%; background:rgba(159,240,226,.2); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:19px; color:#fff;">RM</div>
+            <div style="flex:1;"><div style="font-weight:700; font-size:19px;">Rosa B. Méndez</div><div style="font-size:14px; color:rgba(232,250,246,.8);">78 años · 0+ · PAMI</div></div>
+            <span style="background:#FF6F5C; color:#fff; font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px;">0+</span>
+          </div>
+          <div style="background:#FBEDE9; border:1px solid #F3D3C9; border-radius:16px; padding:16px 18px; margin-bottom:14px; display:flex; gap:12px; align-items:center;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E0432D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div><div style="font-size:13px; font-weight:700; color:#B23B28; text-transform:uppercase; letter-spacing:.05em;">Alergia</div><div style="font-size:17px; font-weight:700; color:#7A3325;">Penicilina</div></div></div>
+          <div style="background:#fff; border:1px solid #ECE5DA; border-radius:18px; overflow:hidden;">
+            <div style="display:flex; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #F0EBE2;"><span style="color:#5B6567; font-size:15px;">Condiciones</span><span style="font-weight:600; font-size:15px; text-align:right; max-width:58%;">Hipertensión · Diabetes 2</span></div>
+            <div style="display:flex; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #F0EBE2;"><span style="color:#5B6567; font-size:15px;">Medicación</span><span style="font-weight:600; font-size:15px; text-align:right; max-width:58%;">Enalapril · Metformina</span></div>
+            <div style="display:flex; justify-content:space-between; padding:15px 18px;"><span style="color:#5B6567; font-size:15px;">Antecedentes</span><span style="font-weight:600; font-size:15px; text-align:right; max-width:58%;">Marcapasos (2021)</span></div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ============ FAMILIAR · ALERTAS ============ -->
+        <sc-if value="{{ scFamAlertas }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; padding:58px 22px 20px;">
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:28px; letter-spacing:-0.02em; margin:0 0 16px;">Avisos</h1>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="border:1px solid #F3D3C9; border-radius:18px; padding:16px 18px; background:#FBEDE9; display:flex; gap:14px; align-items:flex-start;">
+              <span style="width:11px; height:11px; border-radius:50%; margin-top:6px; flex:none; background:#FF6F5C;"></span>
+              <div style="flex:1;"><div style="font-size:16px; font-weight:700; color:#222A2C;">Rosa activó una emergencia</div><div style="font-size:14px; color:#5B6567; margin-top:2px;">Ubicación compartida en vivo</div></div>
+              <span style="font-size:12.5px; color:#8A9395; flex:none;">Ayer · 19:40</span>
+            </div>
+            <div style="border:1px solid #ECE5DA; border-radius:18px; padding:16px 18px; background:#EAF7F2; display:flex; gap:14px; align-items:flex-start;">
+              <span style="width:11px; height:11px; border-radius:50%; margin-top:6px; flex:none; background:#12A594;"></span>
+              <div style="flex:1;"><div style="font-size:16px; font-weight:700; color:#222A2C;">Rosa está a salvo</div><div style="font-size:14px; color:#5B6567; margin-top:2px;">Marcó fin de la emergencia</div></div>
+              <span style="font-size:12.5px; color:#8A9395; flex:none;">Ayer · 19:52</span>
+            </div>
+            <div style="border:1px solid #ECE5DA; border-radius:18px; padding:16px 18px; background:#fff; display:flex; gap:14px; align-items:flex-start;">
+              <span style="width:11px; height:11px; border-radius:50%; margin-top:6px; flex:none; background:#0C5E63;"></span>
+              <div style="flex:1;"><div style="font-size:16px; font-weight:700; color:#222A2C;">Nuevo estudio cargado</div><div style="font-size:14px; color:#5B6567; margin-top:2px;">Análisis de sangre</div></div>
+              <span style="font-size:12.5px; color:#8A9395; flex:none;">12 May</span>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+      </div>
+
+<!-- ============ SIGNOS VITALES (adherido) ============ -->
+        <sc-if value="{{ scVitales }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; background:linear-gradient(170deg,#0E6B6E 0%,#0A4F57 58%,#08434C 100%); padding:58px 22px 34px; color:#fff; position:relative;">
+          <div style="position:absolute; top:-90px; right:-70px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, rgba(64,224,201,.3), rgba(64,224,201,0) 68%);"></div>
+          <div style="position:relative;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+              <button onClick="{{ goHome }}" style="width:40px; height:40px; border-radius:12px; border:none; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:26px; letter-spacing:-0.02em; margin:0;">Signos vitales</h1>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:16px; padding:13px 16px; margin-bottom:14px;">
+              <span style="width:40px; height:40px; border-radius:11px; background:rgba(159,240,226,.18); display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="M16.5 17.4l-.4 3.8a2 2 0 0 1-2 1.8H9.8a2 2 0 0 1-2-1.8l-.3-3.8m0-10.8.3-3.8A2 2 0 0 1 9.8 1h4.4a2 2 0 0 1 2 1.8l.3 3.8"/></svg></span>
+              <div style="flex:1;"><div style="font-size:15px; font-weight:700;">ALMA Watch</div><div style="font-size:13px; color:rgba(232,250,246,.72);">Conectada · sincronizado hace 1 min</div></div>
+              <span style="display:flex; align-items:center; gap:5px; background:rgba(159,240,226,.16); border-radius:999px; padding:5px 10px;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 10v4"/><rect x="4" y="9" width="9" height="6" rx="1" fill="#9FF0E2" stroke="none"/></svg><span style="font-size:12.5px; font-weight:700; color:#CFF6EC;">86%</span></span>
+            </div>
+
+            <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:22px; padding:20px; margin-bottom:12px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                <div style="display:flex; align-items:center; gap:10px;"><svg viewBox="0 0 24 24" width="22" height="22" fill="#FF8064" style="animation:almaHeart .9s ease-in-out infinite;"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11Z"/></svg><span style="font-size:15px; font-weight:600; color:rgba(232,250,246,.85);">Pulso</span></div>
+                <span style="background:rgba(159,240,226,.18); color:#CFF6EC; font-size:12.5px; font-weight:700; padding:5px 12px; border-radius:999px;">Normal</span>
+              </div>
+              <div style="display:flex; align-items:baseline; gap:8px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:58px; line-height:1; letter-spacing:-0.03em;">{{ bpm }}</span><span style="font-size:18px; color:rgba(232,250,246,.7);">lpm</span></div>
+              <div style="height:60px; border-radius:14px; overflow:hidden; background:rgba(0,0,0,.16); margin-top:14px; display:flex;">
+                <div style="display:flex; width:200%; height:100%; animation:almaScroll 3.2s linear infinite;">
+                  <div style="width:50%; flex:none; height:100%;">{{ ecgSvg }}</div>
+                  <div style="width:50%; flex:none; height:100%;">{{ ecgSvg }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span style="font-size:13.5px; font-weight:600; color:rgba(232,250,246,.78);">Presión arterial</span></div>
+                <div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.02em;">{{ bpStr }}</span><span style="font-size:12.5px; color:rgba(232,250,246,.65);">mmHg</span></div>
+              </div>
+              <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg><span style="font-size:13.5px; font-weight:600; color:rgba(232,250,246,.78);">Saturación</span></div>
+                <div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.02em;">{{ spo2 }}%</span><span style="font-size:12.5px; color:rgba(232,250,246,.65);">SpO₂</span></div>
+              </div>
+              <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z"/></svg><span style="font-size:13.5px; font-weight:600; color:rgba(232,250,246,.78);">Temperatura</span></div>
+                <div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.02em;">{{ temp }}°</span><span style="font-size:12.5px; color:rgba(232,250,246,.65);">C</span></div>
+              </div>
+              <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-9 4 3 3-7 5 13"/></svg><span style="font-size:13.5px; font-weight:600; color:rgba(232,250,246,.78);">Pasos hoy</span></div>
+                <div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.02em;">{{ stepsStr }}</span><span style="font-size:12.5px; color:rgba(232,250,246,.65);">pasos</span></div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px; justify-content:center; margin-top:18px;"><span style="width:7px; height:7px; border-radius:50%; background:#40E0C9; animation:almaPulse 2s ease-in-out infinite;"></span><span style="font-size:13px; color:rgba(232,250,246,.7);">Medición continua · datos en vivo</span></div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ============ SIGNOS VITALES (familiar) ============ -->
+        <sc-if value="{{ scFamVitales }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; overflow:auto; background:linear-gradient(170deg,#0E6B6E 0%,#0A4F57 58%,#08434C 100%); padding:58px 22px 34px; color:#fff; position:relative;">
+          <div style="position:absolute; top:-90px; right:-70px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, rgba(64,224,201,.3), rgba(64,224,201,0) 68%);"></div>
+          <div style="position:relative;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:6px;">
+              <button onClick="{{ goFamHome }}" style="width:40px; height:40px; border-radius:12px; border:none; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:25px; letter-spacing:-0.02em; margin:0;">Vitales de Rosa</h1>
+            </div>
+            <div style="display:flex; align-items:center; gap:7px; margin:0 0 18px 54px;"><span style="width:7px; height:7px; border-radius:50%; background:#40E0C9; animation:almaPulse 2s ease-in-out infinite;"></span><span style="font-size:13.5px; color:rgba(232,250,246,.75);">Monitoreo en vivo</span></div>
+
+            <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:16px; padding:13px 16px; margin-bottom:14px;">
+              <span style="width:40px; height:40px; border-radius:11px; background:rgba(159,240,226,.18); display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="M16.5 17.4l-.4 3.8a2 2 0 0 1-2 1.8H9.8a2 2 0 0 1-2-1.8l-.3-3.8m0-10.8.3-3.8A2 2 0 0 1 9.8 1h4.4a2 2 0 0 1 2 1.8l.3 3.8"/></svg></span>
+              <div style="flex:1;"><div style="font-size:15px; font-weight:700;">ALMA Watch de Rosa</div><div style="font-size:13px; color:rgba(232,250,246,.72);">Conectada · hace 1 min</div></div>
+              <span style="display:flex; align-items:center; gap:5px; background:rgba(159,240,226,.16); border-radius:999px; padding:5px 10px;"><span style="font-size:12.5px; font-weight:700; color:#CFF6EC;">86%</span></span>
+            </div>
+
+            <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:22px; padding:20px; margin-bottom:12px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                <div style="display:flex; align-items:center; gap:10px;"><svg viewBox="0 0 24 24" width="22" height="22" fill="#FF8064" style="animation:almaHeart .9s ease-in-out infinite;"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11Z"/></svg><span style="font-size:15px; font-weight:600; color:rgba(232,250,246,.85);">Pulso</span></div>
+                <span style="background:rgba(159,240,226,.18); color:#CFF6EC; font-size:12.5px; font-weight:700; padding:5px 12px; border-radius:999px;">Normal</span>
+              </div>
+              <div style="display:flex; align-items:baseline; gap:8px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:58px; line-height:1; letter-spacing:-0.03em;">{{ bpm }}</span><span style="font-size:18px; color:rgba(232,250,246,.7);">lpm</span></div>
+              <div style="height:60px; border-radius:14px; overflow:hidden; background:rgba(0,0,0,.16); margin-top:14px; display:flex;">
+                <div style="display:flex; width:200%; height:100%; animation:almaScroll 3.2s linear infinite;">
+                  <div style="width:50%; flex:none; height:100%;">{{ ecgSvg }}</div>
+                  <div style="width:50%; flex:none; height:100%;">{{ ecgSvg }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span style="font-size:13.5px; font-weight:600; color:rgba(232,250,246,.78);">Presión arterial</span></div>
+                <div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.02em;">{{ bpStr }}</span><span style="font-size:12.5px; color:rgba(232,250,246,.65);">mmHg</span></div>
+              </div>
+              <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg><span style="font-size:13.5px; font-weight:600; color:rgba(232,250,246,.78);">Saturación</span></div>
+                <div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.02em;">{{ spo2 }}%</span><span style="font-size:12.5px; color:rgba(232,250,246,.65);">SpO₂</span></div>
+              </div>
+              <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z"/></svg><span style="font-size:13.5px; font-weight:600; color:rgba(232,250,246,.78);">Temperatura</span></div>
+                <div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.02em;">{{ temp }}°</span><span style="font-size:12.5px; color:rgba(232,250,246,.65);">C</span></div>
+              </div>
+              <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-9 4 3 3-7 5 13"/></svg><span style="font-size:13.5px; font-weight:600; color:rgba(232,250,246,.78);">Pasos hoy</span></div>
+                <div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.02em;">{{ stepsStr }}</span><span style="font-size:12.5px; color:rgba(232,250,246,.65);">pasos</span></div>
+              </div>
+            </div>
+
+            <button style="width:100%; margin-top:16px; background:#fff; color:#0A4F57; border:none; border-radius:18px; padding:16px; font-family:inherit; font-weight:700; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:9px;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0A4F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Llamar a Rosa</button>
+          </div>
+        </div>
+        </sc-if>
+
+      <!-- ===== bottom tab bar — adherido ===== -->
+      <sc-if value="{{ showTabsAdh }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:none; display:flex; justify-content:space-around; align-items:flex-start; padding:11px 8px 26px; background:rgba(255,255,255,.86); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-top:1px solid #ECE5DA;">
+        <button onClick="{{ goHome }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; font-family:inherit; color:{{ tabHomeColor }};">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span style="font-size:11px; font-weight:600;">Inicio</span>
+        </button>
+        <button onClick="{{ goHistoria }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; font-family:inherit; color:{{ tabHistoriaColor }};">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          <span style="font-size:11px; font-weight:600;">Historia</span>
+        </button>
+        <button onClick="{{ goQr }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; font-family:inherit; color:{{ tabQrColor }};">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 21v.01M17 21h.01M21 17h.01"/></svg>
+          <span style="font-size:11px; font-weight:600;">QR</span>
+        </button>
+        <button onClick="{{ goPerfil }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; font-family:inherit; color:{{ tabPerfilColor }};">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span style="font-size:11px; font-weight:600;">Perfil</span>
+        </button>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ showTabsFam }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:none; display:flex; justify-content:space-around; align-items:flex-start; padding:11px 8px 26px; background:rgba(255,255,255,.86); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-top:1px solid #ECE5DA;">
+        <button onClick="{{ goFamHome }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; font-family:inherit; color:{{ famTabHomeColor }};">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span style="font-size:11px; font-weight:600;">Inicio</span>
+        </button>
+        <button onClick="{{ goFamUbic }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; font-family:inherit; color:{{ famTabUbicColor }};">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span style="font-size:11px; font-weight:600;">Ubicación</span>
+        </button>
+        <button onClick="{{ goFamHistoria }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; font-family:inherit; color:{{ famTabHistColor }};">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          <span style="font-size:11px; font-weight:600;">Historia</span>
+        </button>
+        <button onClick="{{ goFamAlertas }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; font-family:inherit; color:{{ famTabAlertColor }};">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+          <span style="font-size:11px; font-weight:600;">Avisos</span>
+        </button>
+      </div>
+      </sc-if>
+
+      <!-- ===== SOS countdown overlay ===== -->
+      <sc-if value="{{ sosCountdown }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; z-index:90; background:linear-gradient(165deg,#FF7058,#E0432D); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 34px; text-align:center; color:#fff;">
+        <div style="position:absolute; top:90px; font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.8);">Pidiendo ayuda</div>
+        <div style="position:relative; width:220px; height:220px; display:flex; align-items:center; justify-content:center; margin-bottom:30px;">
+          <div style="position:absolute; inset:0; border-radius:50%; border:3px solid rgba(255,255,255,.3); animation:almaRipple 1.6s ease-out infinite;"></div>
+          <div style="width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center;">
+            <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:88px; line-height:1;">{{ count }}</span>
+          </div>
+        </div>
+        <div style="font-size:21px; font-weight:700; line-height:1.4; max-width:280px;">Avisaremos a tus contactos<br>y compartiremos tu ubicación</div>
+        <button onClick="{{ cancelSos }}" style="margin-top:34px; width:100%; max-width:300px; background:#fff; color:#E0432D; border:none; border-radius:18px; padding:18px; font-family:'Hanken Grotesk',sans-serif; font-weight:700; font-size:18px; cursor:pointer;">Cancelar</button>
+      </div>
+      </sc-if>
+
+      <!-- ===== SOS sent overlay ===== -->
+      <sc-if value="{{ sosSent }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; z-index:90; background:linear-gradient(165deg,#0E6B6E 0%,#0A4F57 100%); display:flex; flex-direction:column; padding:80px 26px 30px; color:#fff; overflow:auto;">
+        <div style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+          <div style="position:relative; width:120px; height:120px; display:flex; align-items:center; justify-content:center; margin-bottom:22px;">
+            <div style="position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(159,240,226,.3) 0%, rgba(159,240,226,0) 70%); animation:almaPulse 3s ease-in-out infinite;"></div>
+            <div style="width:84px; height:84px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#0A4F57" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          </div>
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:30px; letter-spacing:-0.02em; margin:0 0 8px;">Ayuda en camino</h1>
+          <p style="font-size:16px; color:rgba(232,250,246,.85); line-height:1.5; max-width:290px; margin:0 0 26px;">Estamos contigo, Rosa. Tu familia ya fue avisada.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
+          <div style="background:rgba(255,255,255,.1); border-radius:16px; padding:16px 18px; display:flex; align-items:center; gap:14px;"><span style="width:38px; height:38px; border-radius:50%; background:rgba(159,240,226,.2); display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span><div style="flex:1;"><div style="font-size:16px; font-weight:700;">3 contactos avisados</div><div style="font-size:13.5px; color:rgba(232,250,246,.7);">María, Dr. Pérez y Carlos</div></div><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9FF0E2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div style="background:rgba(255,255,255,.1); border-radius:16px; padding:16px 18px; display:flex; align-items:center; gap:14px;"><span style="width:38px; height:38px; border-radius:50%; background:rgba(159,240,226,.2); display:flex; align-items:center; justify-content:center; flex:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9FF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div style="flex:1;"><div style="font-size:16px; font-weight:700;">Ubicación compartida</div><div style="font-size:13.5px; color:rgba(232,250,246,.7);">Av. Rivadavia 4820 · en vivo</div></div><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9FF0E2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        </div>
+        <div style="flex:1; min-height:18px;"></div>
+        <button onClick="{{ cancelSos }}" style="width:100%; background:#fff; color:#0A4F57; border:none; border-radius:18px; padding:18px; font-family:'Hanken Grotesk',sans-serif; font-weight:700; font-size:18px; cursor:pointer;">Estoy a salvo</button>
+      </div>
+      </sc-if>
+
+    </div>
+  </x-import>
+
+  <p style="margin:24px 0 0; font-size:13px; color:#B3A48E; max-width:420px; text-align:center; line-height:1.5;">Mantené pulsado el botón <strong style="color:#9A8869; font-weight:700;">SOS</strong> para simular una emergencia.</p>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  _baseContacts = [
+    { id:1, name:'María López', rel:'Hija', phone:'+54 11 5544 2210', ini:'ML', color:'#12A594', primary:true },
+    { id:2, name:'Dr. Juan Pérez', rel:'Médico de cabecera', phone:'+54 11 4789 1100', ini:'JP', color:'#0A4F57', primary:false },
+    { id:3, name:'Carlos Gómez', rel:'Vecino', phone:'+54 11 6622 8890', ini:'CG', color:'#FF6F5C', primary:false },
+  ];
+  _poolContacts = [
+    { id:4, name:'Lucía Fernández', rel:'Nieta', phone:'+54 11 6033 4521', ini:'LF', color:'#13888A', primary:false },
+    { id:5, name:'Farmacia del Pueblo', rel:'Farmacia 24 hs', phone:'+54 11 4555 7788', ini:'FP', color:'#3BBBA8', primary:false },
+    { id:6, name:'Ana Torres', rel:'Cuidadora', phone:'+54 11 6712 3344', ini:'AT', color:'#FF8064', primary:false },
+  ];
+
+  state = {
+    role: 'adherido', screen: 'onboarding', obStep: 0, saving: false,
+    sos: 'idle', hold: 0, count: 5, histTab: 'todos', locShared: true,
+    contacts: this._baseContacts, poolIdx: 0,
+    bpm: 74, sys: 120, dia: 78, spo2: 97, temp: '36.5', steps: 3240,
+  };
+
+  componentDidMount(){
+    this._v = setInterval(() => {
+      this.setState(s => {
+        const cl = (v,a,b) => Math.max(a, Math.min(b, v));
+        const j = (n) => (Math.random() < 0.5 ? -1 : 1) * Math.round(Math.random() * n);
+        return {
+          bpm: cl(s.bpm + j(2), 66, 83),
+          sys: cl(s.sys + j(2), 114, 127),
+          dia: cl(s.dia + j(1), 72, 83),
+          spo2: cl(s.spo2 + j(1), 95, 99),
+          steps: s.steps + Math.round(Math.random() * 7),
+        };
+      });
+    }, 2200);
+  }
+  componentWillUnmount(){ clearInterval(this._t); clearInterval(this._c); clearInterval(this._v); clearTimeout(this._save); clearTimeout(this._save2); }
+
+  go = (screen) => { clearInterval(this._t); clearInterval(this._c); clearTimeout(this._save); clearTimeout(this._save2); this.setState({ screen, sos:'idle', hold:0, saving:false }); };
+  setRole = (role) => { clearInterval(this._t); clearInterval(this._c); clearTimeout(this._save); clearTimeout(this._save2); this.setState({ role, screen: role==='adherido' ? 'home' : 'famHome', sos:'idle', hold:0, obStep:0, saving:false }); };
+  reset = () => { clearInterval(this._t); clearInterval(this._c); clearTimeout(this._save); clearTimeout(this._save2); this.setState({ role:'adherido', screen:'onboarding', obStep:0, saving:false, sos:'idle', hold:0, count:5, histTab:'todos', contacts:this._baseContacts, poolIdx:0 }); };
+
+  addContact = () => this.setState(s => s.poolIdx >= this._poolContacts.length ? null : ({ contacts:[...s.contacts, this._poolContacts[s.poolIdx]], poolIdx:s.poolIdx + 1 }));
+
+  obNext = () => {
+    if (this.state.obStep >= 3) {
+      clearTimeout(this._save); clearTimeout(this._save2);
+      this.setState({ obStep:4, saving:true });
+      this._save = setTimeout(() => this.setState({ saving:false }), 1600);
+      this._save2 = setTimeout(() => this.setState(st => st.screen==='onboarding' ? { screen:'home', obStep:0, saving:false } : null), 2900);
+    } else {
+      this.setState(s => ({ obStep: s.obStep + 1 }));
+    }
+  };
+  obBack = () => this.setState(s => ({ obStep: Math.max(0, s.obStep - 1) }));
+  setHist = (t) => this.setState({ histTab: t });
+  toggleLoc = () => this.setState(s => ({ locShared: !s.locShared }));
+
+  startHold = () => {
+    if (this.state.sos !== 'idle') return;
+    this.setState({ sos:'holding', hold:0 });
+    this._t = setInterval(() => {
+      this.setState(s => {
+        const h = s.hold + 3.4;
+        if (h >= 100) { clearInterval(this._t); this._startCount(); return { hold:100 }; }
+        return { hold: h };
+      });
+    }, 40);
+  };
+  cancelHold = () => { if (this.state.sos === 'holding') { clearInterval(this._t); this.setState({ sos:'idle', hold:0 }); } };
+  _startCount = () => {
+    this.setState({ sos:'countdown', count:5 });
+    this._c = setInterval(() => {
+      this.setState(s => {
+        if (s.count <= 1) { clearInterval(this._c); return { sos:'sent', count:0 }; }
+        return { count: s.count - 1 };
+      });
+    }, 1000);
+  };
+  cancelSos = () => { clearInterval(this._c); clearInterval(this._t); this.setState({ sos:'idle', hold:0, count:5, screen: this.state.role==='familiar' ? 'famHome' : 'home' }); };
+
+  renderVals() {
+    const s = this.state;
+    const seg = (active) => active
+      ? 'background:#12A594; color:#fff; border:none; border-radius:999px; padding:9px 20px; font-family:Hanken Grotesk,sans-serif; font-weight:700; font-size:14px; cursor:pointer;'
+      : 'background:transparent; color:#5B6567; border:none; border-radius:999px; padding:9px 20px; font-family:Hanken Grotesk,sans-serif; font-weight:600; font-size:14px; cursor:pointer;';
+    const tabCol = (active) => active ? '#12A594' : '#A8AFA8';
+    const obProg = ['0%','33%','66%','100%','100%'][s.obStep] || '0%';
+
+    const contacts = s.contacts || this._baseContacts;
+    const bpStr = s.sys + '/' + s.dia;
+    const stepsStr = s.steps.toLocaleString('es-AR');
+    const canAddContact = s.poolIdx < this._poolContacts.length;
+
+    // ECG waveform (smartwatch)
+    let _pts = '';
+    for (let i = 0; i < 4; i++) { const o = i * 150;
+      _pts += (o) + ',40 ' + (o+28) + ',40 ' + (o+36) + ',33 ' + (o+43) + ',47 ' + (o+50) + ',40 ' + (o+68) + ',40 ' + (o+75) + ',8 ' + (o+82) + ',66 ' + (o+89) + ',40 ' + (o+110) + ',40 ' + (o+118) + ',36 ' + (o+126) + ',40 ' + (o+150) + ',40 ';
+    }
+    const ecgSvg = React.createElement('svg', { viewBox:'0 0 600 80', width:'100%', height:'100%', preserveAspectRatio:'none' },
+      React.createElement('polyline', { points:_pts.trim(), fill:'none', stroke:'#40E0C9', strokeWidth:2.6, strokeLinejoin:'round', strokeLinecap:'round' }));
+    const docsAll = [
+      { id:1, cat:'estudios', title:'Análisis de sangre', sub:'Laboratorio Central', date:'12 May 2026', tag:'Estudio', tagBg:'#DCF4EE', tagColor:'#0C5E63' },
+      { id:2, cat:'estudios', title:'Electrocardiograma', sub:'Cardiología · Hosp. Italiano', date:'28 Abr 2026', tag:'Estudio', tagBg:'#DCF4EE', tagColor:'#0C5E63' },
+      { id:3, cat:'recetas', title:'Enalapril 10 mg', sub:'Dr. Juan Pérez', date:'02 Jun 2026', tag:'Receta', tagBg:'#FBEDE9', tagColor:'#B23B28' },
+      { id:4, cat:'recetas', title:'Metformina 850 mg', sub:'Dr. Juan Pérez', date:'02 Jun 2026', tag:'Receta', tagBg:'#FBEDE9', tagColor:'#B23B28' },
+      { id:5, cat:'certificados', title:'Apto médico anual', sub:'Clínica del Sol', date:'15 Mar 2026', tag:'Certificado', tagBg:'#FFF3D6', tagColor:'#9A6B00' },
+    ];
+    const docs = s.histTab === 'todos' ? docsAll : docsAll.filter(d => d.cat === s.histTab);
+
+    // QR médico — deterministic pseudo-QR
+    const qrNodes = [];
+    for (let y = 0; y < 29; y++) {
+      for (let x = 0; x < 29; x++) {
+        const inFinder = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
+        if (inFinder) continue;
+        if (((x * y + x * 3 + y * 7 + (x ^ y)) % 3) === 0)
+          qrNodes.push(React.createElement('rect', { key: x + '-' + y, x, y, width: 1, height: 1, fill: '#0A4F57' }));
+      }
+    }
+    const finder = (ox, oy) => [
+      React.createElement('rect', { key: 'a' + ox + oy, x: ox, y: oy, width: 7, height: 7, rx: 1.6, fill: '#0A4F57' }),
+      React.createElement('rect', { key: 'b' + ox + oy, x: ox + 1, y: oy + 1, width: 5, height: 5, rx: 1, fill: '#fff' }),
+      React.createElement('rect', { key: 'c' + ox + oy, x: ox + 2, y: oy + 2, width: 3, height: 3, rx: 0.6, fill: '#0A4F57' }),
+    ];
+    const qrSvg = React.createElement('svg', { viewBox: '0 0 29 29', width: '100%', height: '100%', shapeRendering: 'crispEdges' },
+      qrNodes, finder(0, 0), finder(22, 0), finder(0, 22));
+
+    const locToggleStyle = (s.locShared
+      ? 'background:#12A594;'
+      : 'background:#D8D0C2;') + 'width:52px; height:30px; border-radius:999px; border:none; position:relative; cursor:pointer; flex:none; transition:background .2s;';
+    const locKnobStyle = 'position:absolute; top:3px; ' + (s.locShared ? 'left:25px;' : 'left:3px;') + ' width:24px; height:24px; border-radius:50%; background:#fff; transition:left .2s; box-shadow:0 2px 5px rgba(0,0,0,.2);';
+    const alerts = [
+      { id:1, title:'Ubicación compartida', sub:'Con María López', time:'Hoy · 09:12', dot:'#12A594', bg:'#EAF7F2' },
+      { id:2, title:'Recordatorio de medicación', sub:'Enalapril 10 mg · 08:00', time:'Hoy · 08:00', dot:'#0C5E63', bg:'#fff' },
+      { id:3, title:'Emergencia activada', sub:'Se avisó a 3 contactos', time:'Ayer · 19:40', dot:'#FF6F5C', bg:'#FBEDE9' },
+    ];
+
+    const isAdh = s.role === 'adherido';
+    return {
+      userName: 'Rosa',
+      statusBarDark: (s.screen==='onboarding' && s.obStep===0) || (s.screen==='onboarding' && s.obStep===4) || s.sos==='countdown' || s.sos==='sent' || s.screen==='famAlerta' || s.screen==='vitales' || s.screen==='famVitales',
+
+      // role toggle styles
+      adhBtnStyle: seg(isAdh), famBtnStyle: seg(!isAdh),
+
+      // screen flags
+      scOnboarding: s.screen==='onboarding',
+      scHome: s.screen==='home', scPerfil: s.screen==='perfil', scContactos: s.screen==='contactos',
+      scHistoria: s.screen==='historia', scUpload: s.screen==='upload', scQr: s.screen==='qr',
+      scUbic: s.screen==='ubicacion', scAlertas: s.screen==='alertas',
+      scFamHome: s.screen==='famHome', scFamAlerta: s.screen==='famAlerta', scFamUbic: s.screen==='famUbic',
+      scFamPerfil: s.screen==='famPerfil', scFamAlertas: s.screen==='famAlertas',
+      scVitales: s.screen==='vitales', scFamVitales: s.screen==='famVitales',
+      saving: s.saving, obSaved: s.obStep===4 && !s.saving,
+      bpm: s.bpm, spo2: s.spo2, temp: s.temp, bpStr, stepsStr, ecgSvg, canAddContact,
+
+      // onboarding
+      ob0: s.obStep===0, obForm: s.obStep>=1 && s.obStep<=3, ob1: s.obStep===1, ob2: s.obStep===2, ob3: s.obStep===3, ob4: s.obStep===4,
+      obProgress: obProg, obStepLabel: 'Paso ' + Math.min(s.obStep,3) + ' de 3',
+
+      // sos
+      sosIdle: s.sos==='idle', sosHolding: s.sos==='holding', sosCountdown: s.sos==='countdown', sosSent: s.sos==='sent',
+      holdPct: Math.round(s.hold), count: s.count,
+
+      // tabs
+      showTabsAdh: isAdh && ['home','perfil','historia','qr'].includes(s.screen),
+      showTabsFam: !isAdh && ['famHome','famUbic','famHistoria','famAlertas'].includes(s.screen),
+      tabHomeColor: tabCol(s.screen==='home'), tabHistoriaColor: tabCol(s.screen==='historia'),
+      tabQrColor: tabCol(s.screen==='qr'), tabPerfilColor: tabCol(s.screen==='perfil'),
+      famTabHomeColor: tabCol(s.screen==='famHome'), famTabUbicColor: tabCol(s.screen==='famUbic'),
+      famTabHistColor: tabCol(s.screen==='famHistoria'), famTabAlertColor: tabCol(s.screen==='famAlertas'),
+
+      // hist tabs
+      histTodoStyle: seg(s.histTab==='todos'), histEstStyle: seg(s.histTab==='estudios'),
+      histRecStyle: seg(s.histTab==='recetas'), histCertStyle: seg(s.histTab==='certificados'),
+      locShared: s.locShared, locLabel: s.locShared ? 'Compartiendo' : 'Pausada',
+
+      // data
+      contacts, docs, alerts, qrSvg, locToggleStyle, locKnobStyle,
+
+      // handlers
+      roleAdherido: () => this.setRole('adherido'), roleFamiliar: () => this.setRole('familiar'), reset: this.reset,
+      goHome: () => this.go('home'), goPerfil: () => this.go('perfil'), goContactos: () => this.go('contactos'),
+      goHistoria: () => this.go('historia'), goUpload: () => this.go('upload'), goQr: () => this.go('qr'),
+      goUbic: () => this.go('ubicacion'), goAlertas: () => this.go('alertas'),
+      goFamHome: () => this.go('famHome'), goFamAlerta: () => this.go('famAlerta'), goFamUbic: () => this.go('famUbic'),
+      goFamPerfil: () => this.go('famPerfil'), goFamAlertas: () => this.go('famAlertas'), goFamHistoria: () => this.go('famHistoria'),
+      goVitales: () => this.go('vitales'), goFamVitales: () => this.go('famVitales'), addContact: this.addContact,
+      obNext: this.obNext, obBack: this.obBack, setHist: this.setHist, toggleLoc: this.toggleLoc,
+      setHistTodos: () => this.setHist('todos'), setHistEst: () => this.setHist('estudios'),
+      setHistRec: () => this.setHist('recetas'), setHistCert: () => this.setHist('certificados'),
+      startHold: this.startHold, cancelHold: this.cancelHold, cancelSos: this.cancelSos,
+    };
+  }
+}
+</script>
+</body>
+</html>
